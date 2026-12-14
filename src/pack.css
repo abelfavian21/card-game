@@ -1,0 +1,36 @@
+.pk { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 16px; padding: 16px; overflow-y: auto; color: #fff; font-family: Bangers, Anton, sans-serif; letter-spacing: .05em; background: radial-gradient(circle, #4a1c8c, #07030f 70%); }
+.pk-pack { position: relative; flex: none; width: min(300px, 70vw, 40dvh); aspect-ratio: 5 / 8; touch-action: none; user-select: none; cursor: grab; animation: pk-in .6s cubic-bezier(.2, 1.5, .4, 1) both; filter: drop-shadow(0 0 24px #e61fd0); }
+.pk-part { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 9%; border-radius: 6px; background: linear-gradient(115deg, #0000 30%, #fff7 45%, #0000 58%) 0 0 / 250% 100%, linear-gradient(#0000 45%, #14041fee), var(--art) center / cover, #2a0f5c; animation: pk-shine 2.6s linear infinite; text-shadow: 3px 3px 0 #000; }
+.pk-part::before, .pk-part::after { content: ''; position: absolute; left: 0; right: 0; height: 7%; background: repeating-linear-gradient(90deg, #ddd 0 4px, #888 4px 8px); }
+.pk-part::before { top: 0; } .pk-part::after { bottom: 0; }
+.pk-part b { font-size: clamp(26px, 8vw, 44px); font-weight: 400; color: #ffd92e; } .pk-part span { font-size: 20px; }
+.pk-part.top { clip-path: inset(0 0 82% 0); z-index: 1; }
+.pk-part.body { clip-path: inset(18% 0 0 0); }
+.pk-line { position: absolute; z-index: 2; left: 0; right: 0; top: 18%; border-top: 3px dashed #fff; }
+.pk-line i { position: absolute; left: 0; top: -5px; height: 7px; background: #fff; box-shadow: 0 0 14px 4px #3ff3ff; }
+.tear .pk-line { opacity: 0; transition: opacity .3s; }
+.tear .pk-part.top { animation: pk-top .7s ease-in forwards; }
+.tear .pk-part.body { animation: pk-body .5s .3s ease-in forwards; }
+.pk-hint { margin: 0; font-size: 22px; }
+.pk-btn { font: inherit; font-size: 20px; color: #fff; padding: 8px 28px; border: 3px solid #000; background: #e61fd0; box-shadow: 0 5px 0 #000; cursor: pointer; }
+.pk-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 760px; }
+.pk-card { width: 180px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; perspective: 800px; animation: pk-deal .5s var(--d) cubic-bezier(.2, 1.4, .4, 1) both; }
+.n10 .pk-card { width: min(128px, 28vw); }
+.pk-flip { display: block; position: relative; aspect-ratio: 3 / 4; transform-style: preserve-3d; transition: transform .6s; }
+.open .pk-flip { transform: rotateY(180deg); }
+.pk-back, .pk-front { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; }
+.pk-back { border: 4px solid var(--c); border-radius: 10px; font-size: 48px; color: var(--c); background: repeating-conic-gradient(#2a0f5c 0 15deg, #4a1c8c 0 30deg); box-shadow: 0 0 14px var(--c); }
+.pk-front { transform: rotateY(180deg); }
+.pk-front > * { width: 100%; }
+.open .pk-front { filter: drop-shadow(0 0 8px var(--c)); }
+.open.legendary .pk-front { animation: pk-glow .9s .5s 3; }
+.pk-card small { display: block; margin-top: 6px; font-size: 15px; } .pk-card em { color: #ffd92e; }
+@keyframes pk-in { from { transform: translateY(60vh) rotate(25deg) scale(.4); } }
+@keyframes pk-shine { from { background-position: 160% 0, 0 0, center; } to { background-position: -60% 0, 0 0, center; } }
+@keyframes pk-top { to { transform: translate(60%, -60%) rotate(30deg); opacity: 0; } }
+@keyframes pk-body { to { transform: translateY(70%); opacity: 0; } }
+@keyframes pk-deal { from { opacity: 0; transform: translateY(120px) scale(.3) rotate(-20deg); } }
+@keyframes pk-glow { 50% { filter: drop-shadow(0 0 26px #ffd92e) brightness(1.4); } }
+@media (prefers-reduced-motion: reduce) { .pk * { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } }
+.pk-part img { position: absolute; top: 14%; left: 0; width: 100%; height: 64%; object-fit: contain; pointer-events: none; }
+.pk-part b, .pk-part span { position: relative; }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import PackOpening from '../components/PackOpening.jsx'
 import Card from '../components/Card.jsx'
 import Icon from '../components/Icon.jsx'
 import { useAuth } from '../auth/AuthProvider.jsx'
@@ -138,23 +139,7 @@ export default function Shop({ onBack }) {
         </div>
       )}
 
-      {result && (
-        <div className="modal" onClick={() => setResult(null)}>
-          <div className="modal-box wide" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <h2>Kamu mendapat</h2>
-            <div className={`pulls n${result.cards.length}`}>
-              {result.cards.map(({ id, fresh }, i) => (
-                <div key={i} className="pulled" style={{ '--c': RARITY[catalog.find((c) => c.id === id)?.rarity]?.color, animationDelay: `${i * 0.12}s` }}>
-                  {fresh && <em className="new">NEW</em>}
-                  <Card card={{ uid: `pull-${i}`, id, bonus: 0 }} tabIndex={-1} />
-                  <small>{byId[id].name}</small>
-                </div>
-              ))}
-            </div>
-            <button className="close" autoFocus onClick={() => setResult(null)}>OK</button>
-          </div>
-        </div>
-      )}
+      {result && <PackOpening cards={result.cards} onClose={() => setResult(null)} />}
     </div>
   )
 }

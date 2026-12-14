@@ -1,0 +1,32 @@
+.evs { height: 100dvh; display: flex; flex-direction: column; background: #07050a; color: #fff; font-family: Bangers, Anton, sans-serif; letter-spacing: .04em; overflow: hidden; }
+.evs header { display: flex; align-items: center; gap: 16px; padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; }
+.evs h1 { margin: 0; font-size: 30px; font-weight: 400; }
+.evs header button { display: flex; align-items: center; gap: 4px; border: 0; background: none; color: inherit; font: inherit; font-size: 20px; cursor: pointer; }
+.evs-row { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.evs-panel { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; padding: 0; border: 0; border-top: 8px solid var(--c); background: var(--c); color: #fff; font: inherit; text-align: left; cursor: pointer; clip-path: polygon(2% 0, 98% 1%, 100% 30%, 97% 62%, 100% 100%, 3% 99%, 0 70%, 2% 34%); transition: flex-grow .45s cubic-bezier(.2, .9, .3, 1); }
+.evs-panel.on { flex-grow: 3.6; }
+.evs-art { position: absolute; inset: 0; background: var(--art) center top / cover; transition: scale .45s; }
+.evs-panel.on .evs-art { scale: 1.05; }
+.locked .evs-art { filter: grayscale(.85) brightness(.55); }
+.evs-num { position: absolute; top: 12px; right: 10px; width: 1.5em; line-height: 1.5; text-align: center; font-size: 30px; background: var(--c); border-radius: 50%; }
+.evs-info { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 4px; padding: 30px 12px 18px; background: linear-gradient(#0000, #000e 25%); }
+.evs-info em { font-size: 16px; color: var(--c); filter: brightness(1.4); }
+.evs-info b { font-weight: 400; font-size: clamp(22px, 2.6vw, 40px); line-height: 1; text-shadow: 3px 3px 0 #000; }
+.evs-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s, opacity .3s; }
+.evs-more > span, .evs-more > strong { overflow: hidden; min-height: 0; }
+.evs-more > span { font: 14px/1.4 system-ui, sans-serif; letter-spacing: 0; min-width: 200px; }
+.evs-more > strong { display: none; }
+.on .evs-more { grid-template-rows: 1fr; opacity: 1; }
+.on .evs-info::after { content: 'Masuk ▶'; align-self: flex-start; padding: 4px 22px; font-size: 20px; background: var(--c); border: 2px solid #000; }
+.on.locked .evs-info::after { content: 'Terkunci'; background: #444; }
+/* HP tegak: panel ditumpuk dan meninggi saat dipilih */
+@media (max-width: 700px) and (orientation: portrait) {
+  .evs-row { flex-direction: column; gap: 6px; }
+  .evs-art { background-position: center 22%; }
+  .evs-info { padding: 20px 14px 10px; }
+  .evs-num { font-size: 20px; top: 6px; }
+}
+@media (max-height: 500px) { .evs-more > span { font-size: 12px; } .evs h1 { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .evs * { transition: none !important; } }
+.evs-art img { position: absolute; left: 50%; top: 2%; translate: -50% 0; height: 82%; max-width: none; filter: drop-shadow(0 6px 12px #000a); }
+@media (max-width: 700px) and (orientation: portrait) { .evs-art img { left: 68%; height: 135%; top: 0; } }

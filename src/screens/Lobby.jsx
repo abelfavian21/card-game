@@ -13,7 +13,7 @@ const SHELF = [
   ['astrid', 'lycros', 'robocop', 'dagon', 'nero', 'owl'],
 ]
 
-export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onDeck }) {
+export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onEvent, onDeck }) {
   const { profile, signOut } = useAuth()
   const [modal, setModal] = useState(null) // 'match' | 'settings' | 'soon'
   const [soon, setSoon] = useState('')
@@ -29,7 +29,7 @@ export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop
     { label: 'Deck', hint: 'Susun deck andalanmu.', run: onDeck },
     { label: 'Toko', hint: 'Gacha dan beli kartu.', run: onShop },
     { label: 'Peringkat', hint: 'Cek tier dan posisimu.', run: onRank },
-    { label: 'Event', hint: 'Event segera hadir.', run: () => comingSoon('Event') },
+    { label: 'Event', tag: 'NEW', hint: 'Lihat event yang sedang berlangsung.', run: onEvent },
   ]
 
   useEffect(() => {

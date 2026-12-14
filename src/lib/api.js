@@ -55,3 +55,6 @@ export const startRanked = () => supabase.rpc('start_ranked')
 export const finishRanked = (matchId, result, stake) => supabase.rpc('finish_ranked', { p_match: matchId, p_result: result, p_stake: stake })
 export const fetchPercentile = () => supabase.rpc('rank_percentile')
 export const fetchLastRanked = () => supabase.from('ranked_matches').select('delta').not('result', 'is', null).order('created_at', { ascending: false }).limit(1)
+
+export const pullEventMomo = (count) => supabase.rpc('pull_event_momo', { p_count: count })
+export const fetchEventPity = () => supabase.from('event_pity').select('pulls').eq('event_id', 'momo').maybeSingle()
