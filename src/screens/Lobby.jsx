@@ -6,14 +6,31 @@ import { fetchRank } from '../lib/api.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { setGfx, useGfx } from '../game/gfx.js'
 
+// Gambar kartu yang dipajang di rak latar
+const SHELF = [
+  ['nero', 'dagon', 'owl', 'astrid', 'lycros', 'skulltron'],
+  ['robocop', 'skulltron', 'nero', 'owl', 'dagon', 'astrid'],
+  ['astrid', 'lycros', 'robocop', 'dagon', 'nero', 'owl'],
+]
+
 export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onDeck }) {
   const { profile, signOut } = useAuth()
   const [modal, setModal] = useState(null) // 'match' | 'settings' | 'soon'
   const [soon, setSoon] = useState('')
   const [cubes, setCubes] = useState(null)
   const gfx = useGfx()
+  const [sel, setSel] = useState(0)
   useEffect(() => { fetchRank().then(({ data }) => data && setCubes(data.rank_cubes)) }, [])
   const comingSoon = (what) => { setSoon(what); setModal('soon') }
+
+  const items = [
+    { label: 'Bertarung', tag: 'GO', hint: 'Pilih lawan dan mulai bertarung.', run: () => setModal('match') },
+    { label: 'Koleksi', hint: 'Lihat semua kartumu.', run: onShowCards },
+    { label: 'Deck', hint: 'Susun deck andalanmu.', run: onDeck },
+    { label: 'Toko', hint: 'Gacha dan beli kartu.', run: onShop },
+    { label: 'Peringkat', hint: 'Cek tier dan posisimu.', run: onRank },
+    { label: 'Event', hint: 'Event segera hadir.', run: () => comingSoon('Event') },
+  ]
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setModal(null)
@@ -22,51 +39,48 @@ export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop
   }, [])
 
   return (
-    <div className="lobby">
-      <div className="scenery" aria-hidden="true">
-        <div className="table" />
-        {Array.from({ length: 10 }, (_, i) => (
-          <i key={i} className="floating" style={{ left: `${(i * 37 + 4) % 96}%`, top: `${(i * 53 + 6) % 70}%`, '--r': `${(i % 2 ? 1 : -1) * (8 + i * 3)}deg`, '--t': `${-i * 1.3}s` }} />
+    <div className="lobby p5">
+      <div className="p5-bg" aria-hidden="true">
+        {SHELF.map((row, r) => (
+          <div className="p5-shelf" key={r}>
+            {row.map((art, i) => <i key={i} style={{ backgroundImage: `url(/cards/${art}.jpg)` }} />)}
+          </div>
         ))}
       </div>
 
-      <div className="profile">
+      <div className="p5-player">
         <img src="/cards/nero.jpg" alt="" />
-        <div><b>{profile.username}</b>{cubes === null ? <small>…</small> : <RankBadge cubes={cubes} />}</div>
+        <div>
+          <h1>{profile.username}</h1>
+          {cubes !== null && <RankBadge cubes={cubes} variant="comic" />}
+        </div>
       </div>
 
-      <div className="wallet">
+      <div className="p5-cash">
+        <b>Dimiliki</b>
         <span><i className="coin" />{profile.coins.toLocaleString('id-ID')}</span>
         <span><i className="gem" />{profile.gems.toLocaleString('id-ID')}</span>
-        <button aria-label="Pesan" onClick={() => comingSoon('Pesan')}><Icon name="mail" size={20} /></button>
-        <button aria-label="Pengaturan" onClick={() => setModal('settings')}><Icon name="gear" size={20} /></button>
       </div>
 
-      <nav className="side-menu">
-        <button onClick={() => comingSoon('Event')}><span className="round green"><Icon name="event" size={30} /></span><b>Event</b></button>
-        <button onClick={onShop}><span className="round cyan"><Icon name="shop" size={30} /></span><b>Shop</b></button>
-        <button onClick={onDeck}><span className="round green"><Icon name="swords" size={30} /></span><b>Deck</b></button>
-        <button onClick={onRank}><span className="round cyan"><Icon name="event" size={30} /></span><b>Rank</b></button>
+      <nav className="p5-menu" aria-label="Menu utama">
+        {items.map((it, i) => (
+          <button key={it.label} className={i === sel ? 'on' : ''} onClick={it.run}
+            onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)}>
+            {it.tag && <em>{it.tag}</em>}
+            <b>{it.label}</b>
+          </button>
+        ))}
       </nav>
 
-      <div className="hero">
+      <div className="p5-holo">
         <HoloShowcase />
       </div>
 
-      <div className="billboard">
-        <button className="tile match" onClick={() => setModal('match')}>
-          <img src="/cards/nero.jpg" alt="" />
-          <b>Match</b><small>Mulai bertarung</small>
-        </button>
-        <button className="tile cards" onClick={onShowCards}>
-          <img src="/cards/skulltron.jpg" alt="" />
-          <b>Show card</b><small>Koleksi kartumu</small>
-        </button>
-        <button className="tile shop" onClick={onShop}>
-          <img src="/cards/robocop.jpg" alt="" />
-          <b>Shop</b><small>Gacha & beli kartu</small>
-        </button>
-      </div>
+      <footer className="p5-foot">
+        <p>{items[sel].hint}</p>
+        <button onClick={() => comingSoon('Pesan')}><Icon name="mail" size={18} />Pesan</button>
+        <button onClick={() => setModal('settings')}><Icon name="gear" size={18} />Pengaturan</button>
+      </footer>
 
       {modal && (
         <div className="modal" onClick={() => setModal(null)}>

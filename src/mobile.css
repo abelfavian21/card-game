@@ -16,8 +16,9 @@ input, select, textarea { font-size: 16px; } /* cegah iOS zoom saat fokus */
   .tile:is(:hover, :focus-visible) b { transform: rotate(-5deg); }
   .tile:is(:hover, :focus-visible) small { transform: none; }
   .collection .grid .card:is(:hover, :focus-visible) { translate: none; scale: 1; }
-  .side-menu button:is(:hover, :focus-visible) .round { transform: none; box-shadow: 0 5px 0 #0005; }
-  .side-menu button:active .round { transform: scale(.94); }
+  .mi:is(:hover, :focus-visible) { translate: none; box-shadow: 3px 3px 0 #111; }
+  .mi:is(:hover, :focus-visible) svg { animation: none; }
+  .mi:active { translate: 2px 2px; box-shadow: 1px 1px 0 #111; }
   .tile:active { scale: .97; }
 }
 
@@ -122,20 +123,25 @@ input, select, textarea { font-size: 16px; } /* cegah iOS zoom saat fokus */
     gap: 10px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
     grid-template: 'profile wallet' auto 'hero hero' minmax(250px, 38dvh) 'menu menu' auto 'board board' auto / minmax(0, 1fr) auto; }
 
-  .profile { padding: 4px 12px 4px 4px; gap: 8px; min-width: 0; max-width: 100%; }
-  .profile img { width: 40px; height: 40px; flex: none; }
-  .profile b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 24vw; }
-  .profile > div { min-width: 0; }
+  .profile { padding: 7px 18px 7px 7px; gap: 8px; min-width: 0; max-width: calc(100% - 8px); border-width: 3px; box-shadow: 4px 4px 0 #111; }
+  .pf-avatar { width: 52px; height: 52px; border-width: 3px; }
+  .pf-name { font-size: 19px; border-width: 2px; box-shadow: 2px 2px 0 #111; }
+  .rank-badge.comic { gap: 6px; }
+  .rank-badge.comic svg { width: 36px; height: 36px; }
+  .rc-top b { font-size: 16px; }
+  .rc-top em { font-size: 12px; }
+  .rc-bar i { height: 9px; border-width: 2px; }
   .wallet { gap: 5px; flex-wrap: nowrap; }
   .wallet span { min-width: 0; padding: 5px 9px; gap: 5px; font-size: 13px; }
   .wallet button { width: 34px; height: 34px; flex: none; }
   .wallet button svg { width: 17px; height: 17px; }
 
   /* Menu samping jadi baris ikon */
-  .side-menu { flex-direction: row; justify-content: space-around; gap: 6px; align-self: auto; }
-  .round { width: 56px; height: 56px; border-width: 4px; }
-  .round svg { width: 26px; height: 26px; }
-  .side-menu b { font-size: 14px; padding: 1px 10px; }
+  .side-menu { flex-direction: row; gap: 10px; align-self: auto; padding: 2px 6px 6px 2px; }
+  .mi { flex: 1; min-width: 0; padding: 8px 2px 6px; gap: 3px; border-width: 3px; border-radius: 9px; box-shadow: 3px 3px 0 #111; rotate: -1.5deg; }
+  .mi:nth-child(even) { rotate: 1.5deg; }
+  .mi svg { width: 24px; height: 24px; }
+  .mi b { font-size: 17px; }
 
   .hero { min-height: 0; }
   .billboard { height: auto; grid-template: 'match match' 150px 'cards shop' 110px / 1fr 1fr; gap: 8px; padding: 10px; border-width: 3px; box-shadow: 0 0 0 3px #1a0710, 6px 8px 0 #0004; }
@@ -180,8 +186,9 @@ input, select, textarea { font-size: 16px; } /* cegah iOS zoom saat fokus */
   .label .place { font-size: 11px; }
   .hand > .deal { flex-basis: 68px; }
   .wallet span { padding: 4px 7px; font-size: 12px; }
-  .profile b { max-width: 20vw; }
-  .round { width: 50px; height: 50px; }
+  .pf-name { font-size: 16px; }
+  .rc-top em { display: none; }
+  .mi b { font-size: 15px; letter-spacing: .04em; }
   .billboard { grid-template-rows: 130px 100px; }
 }
 
@@ -200,10 +207,19 @@ input, select, textarea { font-size: 16px; } /* cegah iOS zoom saat fokus */
 
   .lobby { grid-template: 'profile wallet' auto 'menu hero' minmax(160px, 1fr) 'board board' auto / auto minmax(0, 1fr); }
   .side-menu { flex-direction: column; gap: 6px; }
-  .round { width: 44px; height: 44px; border-width: 3px; }
-  .side-menu b { display: none; }
+  .mi { flex: none; padding: 7px 8px; }
+  .mi svg { width: 22px; height: 22px; }
+  .mi b { display: none; }
   .billboard { grid-template: 'match cards shop' 90px / 1.4fr 1fr 1fr; }
 }
 
 /* Latar lobby tetap diam saat konten digulir */
 @media (max-width: 760px) { .lobby .scenery { position: fixed; } }
+
+/* HP sempit: kartu pemain satu baris penuh, dompet di bawahnya (tidak muat berdampingan) */
+@media (max-width: 480px) {
+  .lobby { grid-template: 'profile profile' auto 'wallet wallet' auto 'hero hero' minmax(250px, 38dvh) 'menu menu' auto 'board board' auto / minmax(0, 1fr) auto; }
+  .profile { justify-self: stretch; }
+  .profile::before { right: -4px; }
+  .profile::after { right: 0; }
+}
