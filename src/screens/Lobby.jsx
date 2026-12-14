@@ -4,12 +4,14 @@ import HoloShowcase from '../components/HoloShowcase.jsx'
 import RankBadge from '../components/RankBadge.jsx'
 import { fetchRank } from '../lib/api.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
+import { setGfx, useGfx } from '../game/gfx.js'
 
 export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onDeck }) {
   const { profile, signOut } = useAuth()
   const [modal, setModal] = useState(null) // 'match' | 'settings' | 'soon'
   const [soon, setSoon] = useState('')
   const [cubes, setCubes] = useState(null)
+  const gfx = useGfx()
   useEffect(() => { fetchRank().then(({ data }) => data && setCubes(data.rank_cubes)) }, [])
   const comingSoon = (what) => { setSoon(what); setModal('soon') }
 
@@ -88,6 +90,14 @@ export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop
               <>
                 <h2>Pengaturan</h2>
                 <p>Masuk sebagai <b>{profile.username}</b></p>
+                <div className="gfx-setting">
+                  <span>Grafis</span>
+                  <div className="seg" role="group" aria-label="Kualitas grafis">
+                    <button className={gfx === 'normal' ? 'on' : ''} aria-pressed={gfx === 'normal'} onClick={() => setGfx('normal')}>Normal</button>
+                    <button className={gfx === 'low' ? 'on' : ''} aria-pressed={gfx === 'low'} onClick={() => setGfx('low')}>Hemat</button>
+                  </div>
+                  <small>Hemat: semua efek tetap ada, hanya dibuat lebih ringan supaya tidak patah-patah di HP.</small>
+                </div>
                 <button className="close" onClick={signOut}>Keluar</button>
               </>
             ) : (

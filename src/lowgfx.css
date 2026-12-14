@@ -1,0 +1,53 @@
+/* ===== Pilihan grafis di Pengaturan (semua mode) ===== */
+.gfx-setting { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; text-align: left; }
+.gfx-setting > span { font-size: 18px; }
+.gfx-setting small { font-family: system-ui, sans-serif; letter-spacing: 0; line-height: 1.4; color: #b9b2d8; }
+.seg { display: flex; gap: 8px; }
+.lobby .seg button { flex: 1; padding: 10px 8px; border: 2px solid #fff6; border-radius: 10px; background: none; font-size: 18px; }
+.lobby .seg button.on { border-color: #fff; background: #d6336c; }
+
+/* ===== Mode Hemat =====
+   Semua efek TETAP ada. Yang diubah hanya CARA menggambarnya:
+   - animasi yang menggambar ulang tiap frame dipindah ke transform (jalan di GPU) atau diperlambat bertahap
+   - latar arena digambar sekali jadi satu layer
+   - filter layar penuh dimatikan (kanvas air sudah setengah resolusi dari JS)
+   Dipasang lewat <html data-gfx="low">. */
+
+/* 1. Latar arena: dulu "background-attachment: fixed" (digambar ulang tiap scroll di HP).
+      Sekarang gradiennya sama persis, tapi jadi layer tetap yang cukup digambar sekali. */
+html[data-gfx="low"] body { background: #0a0818; }
+html[data-gfx="low"] body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; transform: translateZ(0);
+  background:
+    radial-gradient(ellipse at 50% 0, #3a1670aa, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, #06466baa, transparent 60%),
+    repeating-linear-gradient(60deg, #7a5cff14 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-60deg, #7a5cff14 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(0deg, #7a5cff14 0 1px, transparent 1px 29px);
+}
+
+/* 2. Kilau yang lewat di atas kartu: dulu menggeser background-position (gambar ulang tiap frame).
+      Sekarang gradien yang sama digeser dengan transform, jadi mulus dan murah. */
+html[data-gfx="low"] .card.premium:not(.comic) .art::after {
+  inset: 0 auto 0 0; width: 300%;
+  background: linear-gradient(115deg, transparent 40%, #ffffffaa 50%, #c9a6ff66 55%, transparent 65%) no-repeat;
+  animation-name: glint-x;
+}
+@keyframes glint-x { 0% { transform: translateX(-66.667%); } 55%, 100% { transform: translateX(33.333%); } }
+
+/* 3. Efek yang tidak bisa dipindah ke transform (teks, hologram, pemindai) tetap jalan,
+      tapi diperbarui bertahap (sekitar 4-6 kali per detik, bukan 60). */
+html[data-gfx="low"] .card:not(.comic) .title > span,
+html[data-gfx="low"] .holo,
+html[data-gfx="low"] .scan,
+html[data-gfx="low"] .card.venom .face::after { animation-timing-function: steps(10) !important; }
+
+/* 4. Judul kartu punya rantai drop-shadow. Efek masuknya (slam) tetap, goyang tanpa henti (bob) dimatikan
+      supaya hasil filter tidak dihitung ulang tiap frame. */
+html[data-gfx="low"] .card:not(.comic) .title { animation: slam .6s cubic-bezier(.2,1.7,.4,1) both !important; }
+
+/* 5. Lobby: gambar di dalam proyektor tidak lagi digoyang bersama filter bayangannya */
+html[data-gfx="low"] .hero img { animation: none !important; }
+
+/* 6. Ekor air: kanvasnya sudah setengah resolusi, jadi blur layar penuh tidak perlu */
+html[data-gfx="low"] .trail { filter: none; }

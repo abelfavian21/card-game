@@ -1,3 +1,4 @@
+import './game/gfx.js'
 import '@fontsource/press-start-2p'
 import '@fontsource/dotgothic16'
 import '@fontsource/cinzel/900.css'
@@ -10,5 +11,6 @@ import './style.css'
 import './lobby.css'
 import './shop.css'
 import './mobile.css'
+import './lowgfx.css'
 
 createRoot(document.getElementById('root')).render(<App />)

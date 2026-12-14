@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isLow } from '../game/gfx.js'
 
 // Ekor air di belakang kartu yang ditarik: pita ombak + cipratan
 export default function WaterTrail({ x, y }) {
@@ -9,8 +10,13 @@ export default function WaterTrail({ x, y }) {
   useEffect(() => {
     const canvas = ref.current
     const g = canvas.getContext('2d')
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
+    // Mode Hemat: kanvas setengah resolusi (diperbesar CSS, tetap halus) dan percikan lebih sedikit
+    const k = isLow() ? 0.5 : 1
+    const maxDrops = isLow() ? 45 : 90
+    const W = window.innerWidth, H = window.innerHeight
+    canvas.width = W * k
+    canvas.height = H * k
+    g.scale(k, k)
     let points = []
     let drops = []
     let frame
@@ -22,11 +28,11 @@ export default function WaterTrail({ x, y }) {
       points.unshift({ x: px, y: py, born: t })
       points = points.filter((p) => t - p.born < 0.7)
       for (const p of points) p.y += 2.4 // ekor terus mengalir turun walau kartu diam
-      if (drops.length < 90)
+      if (drops.length < maxDrops)
         for (let i = 0; i < 1 + Math.min(3, speed / 6); i++)
           drops.push({ x: px + (Math.random() - 0.5) * 90, y: py + Math.random() * 60, vx: (Math.random() - 0.5) * 2, vy: Math.random() * 2, born: t, r: 1 + Math.random() * 3 })
 
-      g.clearRect(0, 0, canvas.width, canvas.height)
+      g.clearRect(0, 0, W, H)
       g.globalCompositeOperation = 'lighter'
       g.lineCap = 'round'
       // [geser, lebar, warna, fase]

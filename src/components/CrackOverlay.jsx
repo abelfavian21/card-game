@@ -1,3 +1,4 @@
+import { isLow } from '../game/gfx.js'
 import { useEffect, useRef } from 'react'
 
 // Retakan: canvas 2D resolusi penuh. Api: shader WebGL (noise), bukan bentuk kartun.
@@ -101,16 +102,20 @@ export default function CrackOverlay() {
 
   useEffect(() => {
     const w = window.innerWidth, h = window.innerHeight
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    const low = isLow() // mode Hemat: resolusi kanvas lebih rendah
+    const dpr = low ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
+    const fk = low ? 0.25 : 0.35
+    const sk = low ? 0.5 : 1
     const canvas = crackRef.current, fire = fireRef.current
     canvas.width = w * dpr
     canvas.height = h * dpr
-    fire.width = w * 0.35 // api cukup resolusi rendah, diperbesar tetap halus
-    fire.height = h * 0.35
+    fire.width = w * fk // api cukup resolusi rendah, diperbesar tetap halus
+    fire.height = h * fk
     const sparks = sparkRef.current
-    sparks.width = w
-    sparks.height = h
+    sparks.width = w * sk
+    sparks.height = h * sk
     const e2 = sparks.getContext('2d')
+    e2.scale(sk, sk)
     const g = canvas.getContext('2d')
     g.scale(dpr, dpr)
     g.lineCap = 'round'

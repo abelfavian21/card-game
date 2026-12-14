@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { byId } from '../game/cards.js'
 import { powerOf } from '../game/reducer.js'
 
@@ -31,7 +32,7 @@ function GunFx() {
   )
 }
 
-export default function Card({ card, selected, locked, lifted, className = '', ...props }) {
+function Card({ card, selected, locked, lifted, className = '', ...props }) {
   const data = byId[card.id]
   return (
     <button className={`card ${data.fx ? `premium ${data.fx}` : ''} ${card.evolved ? 'evolved' : ''} ${card.wet ? 'wet' : ''} ${card.clone ? 'bubbled' : ''} ${selected ? 'selected' : ''} ${locked ? 'locked' : ''} ${lifted ? 'lifted' : ''} ${className}`} data-uid={card.uid} {...props}>
@@ -68,3 +69,5 @@ export default function Card({ card, selected, locked, lifted, className = '', .
     </button>
   )
 }
+
+export default memo(Card)
