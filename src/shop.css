@@ -1,0 +1,73 @@
+/* ===== Login / daftar ===== */
+.auth, .shop { font-family: Anton, Impact, sans-serif; letter-spacing: .04em; color: #fff; }
+.auth button, .shop button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+.auth button:focus-visible, .shop button:focus-visible, .auth input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.auth { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; overflow: auto;
+  background: radial-gradient(ellipse at 35% 45%, #2b1b6b, transparent 60%), radial-gradient(ellipse at 80% 10%, #5a1454, transparent 55%), #07061a; }
+.auth-box { width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 22px; text-align: center;
+  background: #1a1436; border: 4px solid #fff; border-radius: 16px; box-shadow: 0 0 30px #c86bff; }
+.auth-box h1 { margin: 0; font-weight: 400; font-size: 36px; text-transform: uppercase; }
+.auth-box p, .auth-box small { margin: 0; font-family: system-ui, sans-serif; letter-spacing: 0; line-height: 1.4; }
+.auth-box small { color: #b9b2d8; }
+.auth-tabs, .shop-tabs { display: flex; gap: 8px; }
+.auth-tabs button, .shop-tabs button { flex: 1; padding: 8px; border: 2px solid #fff6; border-radius: 8px; background: none; font-size: 18px; }
+.auth-tabs .on, .shop-tabs .on { border-color: #fff; background: #d6336c; }
+.auth-box label { display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 15px; }
+.auth-box input { padding: 10px 12px; border: 2px solid #fff; border-radius: 8px; background: #0f0b24; color: #fff; font: 16px system-ui, sans-serif; letter-spacing: 0; }
+.auth-submit { padding: 12px; border: 3px solid #fff; border-radius: 10px; background: #d6336c; font-size: 22px; text-transform: uppercase; }
+.auth-submit:disabled { opacity: .55; cursor: default; }
+.auth-msg { font-family: system-ui, sans-serif; letter-spacing: 0; padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.auth-msg.error { background: #5a1230; color: #ffc2d6; }
+.auth-msg.ok { background: #0f4a33; color: #b8ffdc; }
+
+/* ===== Shop ===== */
+.shop .hud { align-items: center; }
+.bal { display: flex; gap: 8px; margin-left: auto; }
+.money { display: inline-flex; align-items: center; gap: 6px; }
+.money i { display: inline-block; flex: none; }
+.bal .money { padding: 4px 12px; background: #14102bdd; border-radius: 20px; }
+.shop-tabs { margin: 14px 0 8px; }
+.shop .auth-msg { margin: 8px 0 0; }
+
+.gacha { display: flex; flex-direction: column; gap: 18px; padding: 22px 6px; }
+.gacha small { font-family: system-ui, sans-serif; letter-spacing: 0; color: #b9b2d8; }
+.odds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.odds li { display: flex; flex-direction: column; gap: 2px; padding: 8px 4px; border: 2px solid var(--c); border-radius: 10px; background: #120e2b; }
+.odds b { font-weight: 400; color: var(--c); font-size: 14px; }
+.odds span { font-size: 20px; }
+.pull-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.pull-buttons button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px; border: 3px solid #fff; border-radius: 12px; background: linear-gradient(#7a3cff, #4a1fa8); font-size: 20px; }
+.pull-buttons button b { font-weight: 400; font-size: 24px; }
+.pull-buttons button:disabled, .prices button:disabled { opacity: .4; cursor: default; filter: grayscale(.6); }
+.pull-buttons button:enabled:hover { translate: 0 -4px; box-shadow: 0 0 20px #c86bff; }
+
+.shop .grid { gap: 22px 18px; }
+.shop-item { display: flex; flex-direction: column; gap: 8px; }
+.rar { font-style: normal; font-size: 13px; color: var(--c); }
+.prices { display: flex; flex-direction: column; gap: 6px; }
+.prices button { padding: 5px 8px; border: 2px solid #fff; border-radius: 8px; background: #d6336c; font-size: 15px; }
+.prices .money { justify-content: center; }
+
+.confirm-actions { display: flex; gap: 12px; justify-content: center; }
+.confirm-actions .close { margin-top: 16px; font: inherit; color: inherit; cursor: pointer; }
+.confirm-actions .close:first-child { background: #3a3366; }
+.modal-box p { margin: 0; font-family: system-ui, sans-serif; letter-spacing: 0; font-size: 18px; }
+.modal-box .money { vertical-align: middle; }
+.modal-box.wide { width: min(720px, 94vw); max-height: 92vh; overflow: auto; }
+.modal-box .close { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+
+/* Hasil gacha */
+.pulls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 10px; justify-content: center; }
+.pulls.n1 { grid-template-columns: minmax(0, 150px); }
+.pulled { position: relative; display: flex; flex-direction: column; gap: 6px; animation: pulled-in .45s cubic-bezier(.2,1.6,.4,1) both; }
+.pulled small { font-size: 12px; color: var(--c); }
+.pulled .card { box-shadow: 0 0 14px var(--c); border-radius: 12px; }
+.new { position: absolute; z-index: 6; top: -8px; right: -6px; padding: 1px 6px; font-style: normal; font-size: 12px; background: #ffd54a; color: #1a1436; border-radius: 6px; rotate: 8deg; }
+@keyframes pulled-in { from { opacity: 0; scale: .3; rotate: -12deg; } }
+@media (max-width: 520px) { .pulls { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .pulled { animation: none; } }
+
+/* Koleksi: kartu yang belum dimiliki & jumlah salinan */
+.owned { position: relative; }
+.owned.missing .card { opacity: .3; filter: grayscale(1); }
+.qty { position: absolute; z-index: 6; right: -8px; bottom: -10px; padding: 1px 8px; font-style: normal; font-size: 15px; background: #d6336c; border: 2px solid #fff; border-radius: 10px; }
