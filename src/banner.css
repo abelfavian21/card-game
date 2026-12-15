@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+.bn { position: relative; overflow: hidden; min-height: 130px; display: flex; align-items: flex-end; border: 3px solid #fff3; border-radius: 10px; isolation: isolate; }
+.bn-default { background: repeating-linear-gradient(120deg, #2a0f5c 0 30px, #3a1678 30px 60px); }
+.bn-sunset { background: linear-gradient(120deg, #ff3d6e, #ff9a1f 60%, #ffd92e); }
+.bn-neon { background: repeating-linear-gradient(90deg, #0000 0 38px, #3ff3ff66 38px 40px), repeating-linear-gradient(0deg, #0000 0 24px, #e61fd066 24px 26px), #090418; }
+.bn-momo { border-color: #ff8fe8; background: linear-gradient(110deg, #2b0b52, #e61fd0, #2f7bff, #2b0b52); background-size: 300% 100%; animation: bn-flow 6s linear infinite, bn-pulse 2s ease-in-out infinite; }
+.bn-fx { position: absolute; inset: 0; z-index: -1; }
+.bn-fx i { position: absolute; }
+.bn-rays { left: 75%; top: 50%; width: 600px; height: 600px; margin: -300px; background: repeating-conic-gradient(#fff3 0 6deg, #0000 6deg 18deg); animation: bn-spin 18s linear infinite; }
+.bn-bubble { bottom: -40px; width: var(--s); height: var(--s); border-radius: 50%; border: 2px solid #ffd3f8; background: radial-gradient(circle at 30% 30%, #fff 0 12%, #ff6fe044 40%, #7ee8ff33); box-shadow: 0 0 10px #ff6fe0; animation: bn-rise linear infinite; }
+.bn-shine { inset: 0; background: linear-gradient(110deg, #0000 40%, #fff7 50%, #0000 60%); translate: -100% 0; animation: bn-sweep 3.5s ease-in-out infinite; }
+.bn-body { width: 100%; padding: 12px; background: linear-gradient(90deg, #000a, #0000 80%); }
+@keyframes bn-flow { to { background-position: 300% 0; } }
+@keyframes bn-pulse { 50% { box-shadow: 0 0 24px #ff4fd8; } }
+@keyframes bn-spin { to { rotate: 360deg; } }
+@keyframes bn-rise { to { transform: translate(20px, -240px); opacity: 0; } }
+@keyframes bn-sweep { 60%, 100% { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .bn-momo, .bn-fx * { animation: none !important; } }
+
+/* Momo: efek komik, tulisan Jepang, glitch */
+.bn-momo { border: 3px solid #000; box-shadow: 0 0 0 3px #ff8fe8; }
+.bn-fx span { position: absolute; font-family: 'Dela Gothic One', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', sans-serif; font-weight: 900; line-height: 1; white-space: nowrap; }
+.bn-dots { inset: 0; background: radial-gradient(#14002899 2px, #0000 2.5px) 0 0 / 10px 10px; mask-image: linear-gradient(90deg, #000, #0000 60%); }
+.bn-speed { inset: -20%; background: repeating-conic-gradient(from 0deg at 76% 50%, #fff9 0 .6deg, #0000 .6deg 7deg); mask-image: radial-gradient(circle at 70% 50%, #0000 18%, #000 60%); animation: bn-shake .3s steps(2) infinite; }
+.bn-jp { left: 34%; top: 8px; font-size: 24px; color: #fff; -webkit-text-stroke: 1px #000; text-shadow: 3px 3px 0 #e61fd0, -2px 0 #3ff3ff; animation: bn-jolt 2.4s steps(1) infinite; }
+.bn-kanji { right: 6px; top: 8px; writing-mode: vertical-rl; font-size: 34px; color: #ffd92e; text-shadow: 3px 3px 0 #000; z-index: 2; }
+.bn-sfx { color: #ffd92e; -webkit-text-stroke: 2px #000; paint-order: stroke fill; animation: bn-pop 1.8s ease-in-out infinite; z-index: 2; }
+.bn-sfx.a { left: 52%; bottom: 10px; font-size: 34px; rotate: -12deg; }
+.bn-sfx.b { left: 46%; top: 42%; font-size: 20px; color: #fff; rotate: 10deg; animation-delay: -.9s; }
+.bn-glitch { position: absolute; right: 6%; top: -6px; height: 190%; aspect-ratio: 683 / 900; }
+.bn-glitch img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bn-glitch .base { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff); }
+.bn-glitch .r, .bn-glitch .c { opacity: 0; mix-blend-mode: screen; }
+.bn-glitch .r { filter: sepia(1) saturate(8) hue-rotate(-50deg); animation: bn-glitch 2.4s steps(1) infinite; }
+.bn-glitch .c { filter: sepia(1) saturate(8) hue-rotate(140deg); animation: bn-glitch 2.4s steps(1) -.12s infinite reverse; }
+@keyframes bn-glitch { 0%, 100% { opacity: 0; } 8% { opacity: .9; translate: -10px 0; clip-path: inset(10% 0 70% 0); } 12% { opacity: .9; translate: 12px 0; clip-path: inset(45% 0 30% 0); } 16% { opacity: .9; translate: -7px 2px; clip-path: inset(70% 0 5% 0); } 20% { opacity: 0; } 62% { opacity: .8; translate: 9px 0; clip-path: inset(25% 0 55% 0); } 66% { opacity: 0; } }
+@keyframes bn-jolt { 8% { translate: -4px 1px; skew: -14deg; } 12% { translate: 5px -1px; } 16% { translate: 0; skew: 0deg; } }
+@keyframes bn-shake { 50% { scale: 1.03; } }
+@keyframes bn-pop { 0%, 100% { scale: 1; } 12% { scale: 1.35; } 24% { scale: .95; } }
+@media (max-width: 480px) { .bn-sfx.b { display: none; } .bn-jp { left: 30%; font-size: 17px; } .bn-glitch { right: 2%; } .bn-kanji { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .bn-fx span, .bn-glitch img { animation: none !important; } }

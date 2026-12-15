@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import HoloShowcase from '../components/HoloShowcase.jsx'
 import RankBadge from '../components/RankBadge.jsx'
-import { fetchRank } from '../lib/api.js'
+import Avatar from '../components/Avatar.jsx'
+import { fetchProfileCard } from '../lib/api.js'
 import { useAuth } from '../auth/AuthProvider.jsx'
 import { setGfx, useGfx } from '../game/gfx.js'
 
@@ -13,14 +14,14 @@ const SHELF = [
   ['astrid', 'lycros', 'robocop', 'dagon', 'nero', 'owl'],
 ]
 
-export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onEvent, onDeck }) {
+export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop, onEvent, onProfile, onDeck }) {
   const { profile, signOut } = useAuth()
   const [modal, setModal] = useState(null) // 'match' | 'settings' | 'soon'
   const [soon, setSoon] = useState('')
-  const [cubes, setCubes] = useState(null)
+  const [me, setMe] = useState(null)
   const gfx = useGfx()
   const [sel, setSel] = useState(0)
-  useEffect(() => { fetchRank().then(({ data }) => data && setCubes(data.rank_cubes)) }, [])
+  useEffect(() => { fetchProfileCard().then(({ data }) => data && setMe(data)) }, [])
   const comingSoon = (what) => { setSoon(what); setModal('soon') }
 
   const items = [
@@ -49,10 +50,10 @@ export default function Lobby({ onPlayCpu, onRanked, onRank, onShowCards, onShop
       </div>
 
       <div className="p5-player">
-        <img src="/cards/nero.jpg" alt="" />
+        <button className="p5-avatar" onClick={onProfile} aria-label="Buka profil"><Avatar avatar={me?.avatar} border={me?.border} size="var(--av)" /></button>
         <div>
           <h1>{profile.username}</h1>
-          {cubes !== null && <RankBadge cubes={cubes} variant="comic" />}
+          {me && <RankBadge cubes={me.rank_cubes} variant="comic" />}
         </div>
       </div>
 

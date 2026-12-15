@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Lobby from './screens/Lobby.jsx'
 import Collection from './screens/Collection.jsx'
 import EventSelect from './screens/EventSelect.jsx'
+import Profile from './screens/Profile.jsx'
 import Event from './screens/Event.jsx'
 import Shop from './screens/Shop.jsx'
 import Auth from './screens/Auth.jsx'
@@ -36,10 +37,11 @@ function Screens() {
   if (screen === 'rank') return <Rank onBack={back} onPlay={() => setScreen('ranked')} />
   if (screen === 'deck') return <DeckBuilder onBack={back} />
   if (screen === 'cards') return <Collection onBack={back} />
+  if (screen === 'profile') return <Profile onBack={back} onEvent={() => setScreen('event-momo')} />
   if (screen === 'event') return <EventSelect onBack={back} onOpen={(id) => setScreen(`event-${id}`)} />
   if (screen === 'event-momo') return <Event onBack={() => setScreen('event')} />
   if (screen === 'shop') return <Shop onBack={back} />
-  return <Lobby onPlayCpu={() => setScreen('game')} onRanked={() => setScreen('ranked')} onRank={() => setScreen('rank')} onShowCards={() => setScreen('cards')} onShop={() => setScreen('shop')} onEvent={() => setScreen('event')} onDeck={() => setScreen('deck')} />
+  return <Lobby onProfile={() => setScreen('profile')} onPlayCpu={() => setScreen('game')} onRanked={() => setScreen('ranked')} onRank={() => setScreen('rank')} onShowCards={() => setScreen('cards')} onShop={() => setScreen('shop')} onEvent={() => setScreen('event')} onDeck={() => setScreen('deck')} />
 }
 
 export default function App() {

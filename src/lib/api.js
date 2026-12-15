@@ -58,3 +58,13 @@ export const fetchLastRanked = () => supabase.from('ranked_matches').select('del
 
 export const pullEventMomo = (count) => supabase.rpc('pull_event_momo', { p_count: count })
 export const fetchEventPity = () => supabase.from('event_pity').select('pulls').eq('event_id', 'momo').maybeSingle()
+
+export const fetchProfileCard = () => supabase.from('profiles').select('banner, avatar, border, rank_cubes, created_at, fav_cards').single()
+export const fetchBanners = () => supabase.from('user_banners').select('banner_id')
+export const setBanner = (id) => supabase.rpc('set_banner', { p_banner: id })
+export const fetchMatchCount = (result) => {
+  const q = supabase.from('ranked_matches').select('id', { count: 'exact', head: true })
+  return result ? q.eq('result', result) : q
+}
+export const setFavorites = (cards) => supabase.rpc('set_favorites', { p_cards: cards })
+export const setLook = (kind, id) => supabase.rpc('set_look', { p_kind: kind, p_id: id })

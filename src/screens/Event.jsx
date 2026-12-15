@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import PackOpening from '../components/PackOpening.jsx'
+import Banner from '../components/Banner.jsx'
+import Avatar from '../components/Avatar.jsx'
 import Card from '../components/Card.jsx'
 import Icon from '../components/Icon.jsx'
 import { useAuth } from '../auth/AuthProvider.jsx'
@@ -17,6 +19,7 @@ export default function Event({ onBack }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
+  const [items, setItems] = useState([])
   const [rules, setRules] = useState(false)
 
   useEffect(() => {
@@ -35,6 +38,7 @@ export default function Event({ onBack }) {
     if (error) return setError(explain(error))
     setWallet(data)
     setPity(data.pity)
+    if (data.items?.length) setItems(data.items)
     const fresh = await fetchOwned()
     const qty = Object.fromEntries((fresh.data || []).map((r) => [r.card_id, r.qty]))
     // baru = jumlah yang dimiliki sama dengan jumlah yang barusan didapat
@@ -93,11 +97,26 @@ export default function Event({ onBack }) {
 
       {result && <PackOpening cards={result} onClose={() => setResult(null)} />}
 
+      {!result && items.length > 0 && (
+        <div className="ev-modal">
+          <div role="dialog" aria-modal="true">
+            <h2>Item spesial didapat!</h2>
+            {items.includes('momo') && <Banner id="momo" />}
+            <p>
+              {items.includes('momo-avatar') && <Avatar avatar="momo" size={110} />}{' '}
+              {items.includes('momo-border') && <Avatar border="momo" avatar="nero" size={110} />}
+            </p>
+            <p>Pasang lewat halaman Profil.</p>
+            <button autoFocus onClick={() => setItems([])}>Tutup</button>
+          </div>
+        </div>
+      )}
+
       {rules && (
         <div className="ev-modal" onClick={() => { setRules(false) }}>
           <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
             <h2>Aturan</h2>
-            <p>Tiap tarikan berpeluang 2% mendapat Momo, di luar peluang dari kumpulan kartu biasa. Hitungan 40 tarikan kembali ke nol setelah Momo didapat. Tarikan ke-10 pada paket 10x minimal Rare.</p>
+            <p>Tiap tarikan berpeluang 2% mendapat Momo, di luar peluang dari kumpulan kartu biasa. Hitungan 40 tarikan kembali ke nol setelah Momo didapat. Tarikan ke-10 pada paket 10x minimal Rare. Peluang per tarikan: banner Momo Bubble 3%, foto Momo Live 2%, border Momo Royale 2%. Ketiganya pasti didapat saat Momo keluar dari event ini.</p>
             <button autoFocus onClick={() => { setRules(false) }}>Tutup</button>
           </div>
         </div>
