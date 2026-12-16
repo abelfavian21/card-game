@@ -1,0 +1,118 @@
+/* ===== Tema Anoman (legenda Jawa): emas, merah wayang, jingga senja =====
+   Dimuat terakhir di main.jsx supaya menimpa gaya dasar Momo (event.css, pack.css, banner.css, avatar.css).
+   Berisi: layar event, banner, foto/border profil, pembukaan pack, dan hiasan profil. */
+:root {
+  /* batik kawung: empat elips mengelilingi satu titik */
+  --kawung: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2736%27%20height=%2736%27%20viewBox=%270%200%2036%2036%27%3E%3Cg%20fill=%27none%27%20stroke=%27%23ffd86a%27%20stroke-width=%271.3%27%20opacity=%27.55%27%3E%3Cellipse%20cx=%2718%27%20cy=%279%27%20rx=%274.5%27%20ry=%279%27/%3E%3Cellipse%20cx=%2718%27%20cy=%2727%27%20rx=%274.5%27%20ry=%279%27/%3E%3Cellipse%20cx=%279%27%20cy=%2718%27%20rx=%279%27%20ry=%274.5%27/%3E%3Cellipse%20cx=%2727%27%20cy=%2718%27%20rx=%279%27%20ry=%274.5%27/%3E%3C/g%3E%3Ccircle%20cx=%2718%27%20cy=%2718%27%20r=%271.8%27%20fill=%27%23ffd86a%27/%3E%3C/svg%3E");
+}
+@keyframes an-spin { to { rotate: 360deg; } }
+@keyframes an-flick { to { scale: 1 1.14; opacity: .78; } }
+@keyframes an-rise { 0% { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 100% { translate: var(--w) -92vh; opacity: 0; } }
+@keyframes an-glow { 50% { filter: drop-shadow(0 0 4px #ffd86a) drop-shadow(0 0 40px #ff9a1fcc) drop-shadow(10px 10px 0 #0007); } }
+
+/* ---------- Layar event ---------- */
+.event.ev-anoman {
+  font-family: 'Cinzel', 'Bangers', serif; letter-spacing: .03em;
+  background: linear-gradient(#1c0306 0%, #5a0b0b 26%, #b8260f 50%, #ff7a1f 72%, #ffc14a 88%, #ffe9a0 100%);
+}
+.ev-anoman .ev-bg .sun { left: 50%; top: 46%; width: min(88vh, 74vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0 16%, #ffe27a 30%, #ffa21f 52%, #ff4d0f66 68%, #0000 72%); }
+.ev-anoman .ev-bg .rays { left: 50%; top: 46%; width: min(170vh, 150vw); aspect-ratio: 1; translate: -50% -50%; background: repeating-conic-gradient(#ffe27a30 0 4deg, #0000 4deg 12deg); mask-image: radial-gradient(circle, #000 18%, #0000 66%); animation: an-spin 90s linear infinite; will-change: rotate; }
+.ev-anoman .ev-bg .aring { position: absolute; left: 50%; top: 46%; width: min(80vh, 66vw); translate: -50% -50%; filter: drop-shadow(0 0 14px #ff7a1f); animation: an-spin 70s linear infinite; }
+.aring-text { font: 700 17px 'Noto Sans Javanese', serif; paint-order: stroke; stroke: #3a0a05; stroke-width: 2px; }
+.ev-anoman .ev-bg .word { top: 28%; rotate: -4deg; font: 700 min(26vw, 290px)/1 'Noto Sans Javanese', serif; color: #0000; -webkit-text-stroke: 2px #ffd86a77; text-shadow: 8px 8px 0 #7a0f0a55; }
+.ev-anoman .ev-bg .gun { position: absolute; bottom: 8%; height: 60%; width: auto; opacity: .62; filter: drop-shadow(0 0 16px #ff7a1f88); }
+.ev-anoman .ev-bg .gun.l { left: -1%; }
+.ev-anoman .ev-bg .gun.r { right: -1%; }
+.ev-anoman .ev-bg .tape { background: linear-gradient(90deg, #7a0f0a, #c4170f 50%, #7a0f0a); color: #ffe27a; border-block: 3px solid #ffc933; box-shadow: 0 0 0 2px #3a0a05; font: 900 17px/1.5 'Cinzel', serif; letter-spacing: .22em; }
+.ev-anoman .ev-bg .tape.top { top: 14%; rotate: -4deg; opacity: .8; }
+.ev-anoman .ev-bg .tape.low { bottom: 21%; rotate: 3deg; opacity: .95; background: linear-gradient(90deg, #7a0f0a, #c4170f 50%, #7a0f0a); }
+.ev-anoman .ev-bg .frame { width: clamp(60px, 9vw, 130px); aspect-ratio: 3 / 4; border: 5px solid transparent; background: url(/cards/anoman.jpg) var(--bp) / var(--bs) no-repeat padding-box, linear-gradient(135deg, #fff2a8, #c9791a 45%, #ffe27a) border-box; box-shadow: 6px 6px 0 #000a, 0 0 18px #ff7a1f88; opacity: .92; }
+.ev-anoman .ev-bg .frame.face { --bs: 296% auto; --bp: 47.2% 17.4%; }
+.ev-anoman .ev-bg .frame.staff { --bs: 267% auto; --bp: 96% 13.5%; }
+.ev-anoman .ev-bg .frame.belt { --bs: 267% auto; --bp: 54% 66.8%; }
+.ev-anoman .ev-bg .frame.batik { --bs: 242% auto; --bp: 8.5% 93.6%; }
+.ev-anoman .ev-bg .f1 { left: 24%; top: 16%; rotate: -6deg; }
+.ev-anoman .ev-bg .f2 { left: 27%; top: 52%; rotate: 5deg; }
+.ev-anoman .ev-bg .f3 { right: 20%; top: 24%; rotate: 7deg; }
+.ev-anoman .ev-bg .f4 { right: 23%; top: 58%; rotate: -5deg; }
+.ev-anoman .ev-bg .flames { left: 0; right: 0; bottom: 0; height: 40%; transform-origin: bottom; background: radial-gradient(ellipse 60% 100% at 50% 100%, #ffb21fdd, #ff4d0f99 40%, #0000 72%), radial-gradient(ellipse 28% 70% at 16% 100%, #ff7a1faa, #0000 70%), radial-gradient(ellipse 28% 70% at 84% 100%, #ff7a1faa, #0000 70%); animation: an-flick 2.2s ease-in-out infinite alternate; }
+.ev-anoman .ev-bg .candi { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26%; }
+.ev-anoman .ev-bg .embers { position: absolute; inset: 0; overflow: hidden; }
+.ev-anoman .ev-bg .ember { bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(#fff6c0, #ffb21f 50%, #ff4d0f); box-shadow: 0 0 8px 2px #ff7a1f; animation: an-rise linear infinite; }
+
+.ev-anoman .ev-top { background: linear-gradient(#1c0306ee, #3a0a05aa); border-bottom: 2px solid #ffb21f88; }
+.ev-anoman .ev-top nav button { transform: none; border: 2px solid #ffb21f66; border-radius: 4px 14px 4px 14px; background: #2a0504cc; font: 900 14px/1.6 'Cinzel', serif; letter-spacing: .08em; padding: 4px 20px; }
+.ev-anoman .ev-top nav button.on { background: linear-gradient(#ffe27a, #e9a11f); color: #3a0a05; border-color: #5a0b08; box-shadow: 0 0 14px #ffb21f; }
+.ev-anoman .ev-back, .ev-anoman .ev-gem { font-family: 'Cinzel', serif; font-weight: 900; }
+.ev-anoman .ev-info h1 { rotate: 0deg; font: 900 clamp(22px, 2.8vw, 40px)/1.15 'Cinzel Decorative', 'Cinzel', serif; letter-spacing: .02em; color: #0000; background: linear-gradient(#fffbb0 10%, #ffd21f 45%, #ff7a1f); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(2px 3px 0 #3a0a05) drop-shadow(0 0 10px #ff7a1f88); }
+.ev-anoman .ev-info p { color: #ffeccf; background: #1c0306cc; border: 1px solid #ffb21f88; border-left: 4px solid #ffb21f; padding: 8px 12px; }
+.ev-anoman .ev-info > :last-child { filter: drop-shadow(0 0 12px #ffb21f); }
+.ev-anoman .ev-hero img { filter: drop-shadow(0 0 4px #ffd86a) drop-shadow(0 0 28px #ff7a1f99) drop-shadow(10px 10px 0 #0007); animation: ev-float 4s ease-in-out infinite, an-glow 3.2s ease-in-out infinite; }
+.ev-anoman .ev-side { background: linear-gradient(90deg, #0000, #1c0306aa); }
+.ev-anoman .ev-side p { rotate: 0deg; color: #ffd86a; font: 900 15px 'Cinzel', serif; letter-spacing: .3em; text-shadow: 2px 2px 0 #000; }
+.ev-anoman .ev-side b { margin-top: 6px; font: 900 clamp(20px, 2.4vw, 36px)/1.1 'Cinzel Decorative', 'Cinzel', serif; letter-spacing: .04em; color: #fff2a8; text-shadow: 3px 3px 0 #7a0f0a, 0 0 18px #ff7a1f; }
+.ev-anoman .ev-side button { transform: none; background: #2a0504; border: 2px solid #ffb21f; border-radius: 4px 14px 4px 14px; font: 900 14px 'Cinzel', serif; padding: 6px 16px; }
+.ev-anoman .ev-pull p { font: 900 15px/1.5 'Cinzel', serif; letter-spacing: .04em; background: #1c0306cc; border: 1px solid #ffb21f88; border-radius: 4px 14px 4px 14px; padding: 4px 18px; }
+.ev-anoman .ev-pull button { transform: none; border: 3px solid #3a0a05; border-radius: 6px 22px 6px 22px; background: linear-gradient(#e2362a, #8f0f08); color: #ffeccf; font: 900 20px 'Cinzel', serif; box-shadow: inset 0 0 0 2px #ffc93388, 0 6px 0 #3a0a05, 0 0 20px #ff7a1f66; }
+.ev-anoman .ev-pull button:last-child { background: linear-gradient(#fff2a8, #e9a11f); color: #3a0a05; }
+.ev-anoman .ev-pull button:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.1); }
+.ev-modal.ev-anoman > div { font-family: 'Cinzel', serif; color: #ffeccf; background: linear-gradient(#3a0606, #14030a); border: 3px solid #ffb21f; box-shadow: 0 0 0 3px #5a0b08, 0 0 30px #ff7a1f66; }
+.ev-modal.ev-anoman h2 { color: #ffd86a; }
+.ev-modal.ev-anoman button { background: linear-gradient(#ffe27a, #e9a11f); color: #3a0a05; border-radius: 4px 14px 4px 14px; font: 900 16px 'Cinzel', serif; }
+@media (max-width: 700px) {
+  .ev-anoman .ev-bg .frame { display: none; }
+  .ev-anoman .ev-bg .gun { height: 46%; opacity: .45; }
+  .ev-anoman .ev-bg .tape { font-size: 14px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .ev-anoman .ev-side b { font-size: 22px; }
+  .ev-anoman .ev-pull button { font-size: 17px; }
+}
+html[data-gfx="low"] .ev-anoman .ember:nth-child(n+9) { display: none; }
+html[data-gfx="low"] .ev-anoman .ev-bg .rays { animation-duration: 180s; }
+html[data-gfx="low"] .ev-anoman .ev-hero img { filter: drop-shadow(0 0 10px #ff9a1f) drop-shadow(8px 8px 0 #0007); animation: ev-float 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ev-anoman .ev-bg *, .ev-anoman .ev-hero img { animation: none !important; } }
+
+/* ---------- Banner "Alengka Membara" ---------- */
+@keyframes bn-flow-an { to { background-position: 100% 0; } }
+@keyframes bn-pulse-an { 50% { box-shadow: 0 0 0 3px #ffc933, 0 0 26px #ff7a1f; } }
+@keyframes bn-rise-an { to { translate: 14px -150px; opacity: 0; } }
+.bn-anoman { border: 3px solid #3a0a05; box-shadow: 0 0 0 3px #ffc933; background: linear-gradient(105deg, #2a0504, #a3140c 35%, #ff7a1f 72%, #ffd86a); background-size: 200% 100%; animation: bn-flow-an 7s ease-in-out infinite alternate, bn-pulse-an 2.4s ease-in-out infinite; }
+.bn-anoman .bn-sun { right: -4%; top: 50%; width: 260px; height: 260px; margin-top: -130px; border-radius: 50%; background: radial-gradient(#fffbe0 0 22%, #ffd86a 40%, #ff7a1f88 62%, #0000 70%); }
+.bn-anoman .bn-sun::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(#fff4 0 5deg, #0000 5deg 14deg); mask-image: radial-gradient(#000 25%, #0000 68%); animation: bn-spin 24s linear infinite; }
+.bn-anoman .bn-batik { inset: 0; background: var(--kawung) 0 0 / 36px 36px; mask-image: linear-gradient(90deg, #000, #0000 65%); opacity: .8; }
+.bn-anoman .bn-ember { bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: #ffe27a; box-shadow: 0 0 6px 2px #ff7a1f; animation: bn-rise-an linear infinite; }
+.bn-anoman .bn-aksara { left: 34%; top: 10px; font: 700 26px/1 'Noto Sans Javanese', serif; color: #ffe27a; -webkit-text-stroke: 1px #3a0a05; paint-order: stroke fill; text-shadow: 3px 3px 0 #7a0f0a, 0 0 12px #ff7a1f; }
+.bn-anoman .bn-legend { left: 34%; top: 46px; font: 900 11px/1 'Cinzel', serif; letter-spacing: .3em; color: #fff2a8; text-shadow: 1px 1px 0 #000; }
+.bn-anoman .bn-hero { right: 3%; top: 0; bottom: 0; aspect-ratio: 1; overflow: hidden; mask-image: linear-gradient(90deg, #0000, #000 28%); }
+.bn-anoman .bn-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; filter: drop-shadow(0 0 6px #ffd86a); }
+@media (max-width: 480px) { .bn-anoman .bn-aksara { left: 30%; font-size: 19px; } .bn-anoman .bn-legend { left: 30%; top: 36px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { .bn-anoman, .bn-anoman .bn-sun::before { animation: none !important; } }
+
+/* ---------- Foto "Anoman Dewa" dan border "Mahkota Kencana" ---------- */
+.av-pic.live.an { background: radial-gradient(#fff2a8, #ff9a1f 45%, #5a0b08); }
+.av-pic.live.an img { width: 210%; left: -50%; top: -47%; transform-origin: 47% 24%; }
+.an .av-rays { background: repeating-conic-gradient(#fff6 0 8deg, #0000 8deg 24deg); }
+.an .av-orb { border-color: #ffe27a; background: #ff7a1fcc; box-shadow: 0 0 6px #ff7a1f; }
+.av-b-anoman .av-ring::before { content: ''; position: absolute; inset: -20%; background: conic-gradient(#fff2a8, #ff7a1f, #7a0f0a, #ffd86a, #c4170f, #fff2a8); animation: av-spin 2.5s linear infinite; }
+.av-b-anoman .av-halo { background: repeating-conic-gradient(#ffb21fcc 0 7deg, #0000 7deg 30deg); box-shadow: 0 0 24px 6px #ff7a1f88; }
+.av-b-anoman .av-orbit b { color: #fff2a8; text-shadow: 0 0 6px #ffb21f, 0 0 12px #ff4d0f; }
+.av-b-anoman .av-crown { color: #ffd86a; text-shadow: 2px 2px 0 #5a0b08, 0 0 12px #ff7a1f; }
+.av-b-anoman .av-tag { font-family: 'Noto Sans Javanese', serif; font-weight: 700; color: #ffe27a; background: #c4170f; border-color: #3a0a05; box-shadow: 0 0 0 1px #ffc933; }
+
+/* ---------- Pembukaan pack Anoman ---------- */
+@keyframes pk-shine-an { from { background-position: 160% 0, 0 0, 0 0, 0 0; } to { background-position: -60% 0, 0 0, 0 0, 0 0; } }
+.pk.pk-anoman { background: radial-gradient(circle at 50% 40%, #a3140c, #3a0606 45%, #0a0103 85%); font-family: 'Cinzel', serif; }
+.pk-anoman .pk-pack { filter: drop-shadow(0 0 24px #ff7a1f); }
+.pk-anoman .pk-part { background: linear-gradient(115deg, #0000 30%, #fff8 45%, #0000 58%) 0 0 / 250% 100%, linear-gradient(#0000 45%, #14030aee), var(--kawung) 0 0 / 34px 34px, linear-gradient(#5a0b0b, #c4170f 45%, #ff9a1f); animation-name: pk-shine-an; box-shadow: inset 0 0 0 4px #ffc933, inset 0 0 0 7px #5a0b08; }
+.pk-anoman .pk-part img { top: 5%; height: 78%; filter: drop-shadow(0 0 10px #ffb21f); }
+.pk-anoman .pk-part b { color: #ffe27a; font: 900 clamp(20px, 6vw, 32px) 'Cinzel Decorative', 'Cinzel', serif; letter-spacing: .06em; }
+.pk-anoman .pk-part span { font: 900 16px 'Cinzel', serif; letter-spacing: .15em; }
+.pk-anoman .pk-hint { font: 900 16px 'Cinzel', serif; }
+.pk-anoman .pk-btn { font-family: 'Cinzel', serif; font-weight: 900; background: linear-gradient(#ffe27a, #e9a11f); color: #3a0a05; }
+.pk-anoman .pk-back { background: repeating-conic-gradient(#5a0b0b 0 15deg, #8f0f08 15deg 30deg); font: 700 52px/1 'Noto Sans Javanese', serif; }
+.pk-anoman .pk-card small { font-family: 'Cinzel', serif; font-weight: 900; }
+@media (prefers-reduced-motion: reduce) { .pk-anoman .pk-part { animation: none; } }
+
+/* ---------- Profil ---------- */
+.pf > aside > img.anoman { filter: drop-shadow(0 0 12px #ffb21f); }

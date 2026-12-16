@@ -14,5 +14,6 @@ import './shop.css'
 import './mobile.css'
 import './lowgfx.css'
 import './lobby-p5.css'
+import './anoman.css'
 
 createRoot(document.getElementById('root')).render(<App />)

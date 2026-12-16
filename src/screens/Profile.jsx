@@ -9,6 +9,9 @@ import { useAuth } from '../auth/AuthProvider.jsx'
 import { explain, fetchCatalog, fetchBanners, fetchMatchCount, fetchOwned, fetchProfileCard, setBanner, setFavorites, setLook } from '../lib/api.js'
 import '../profile.css'
 
+// nama event untuk pesan "terkunci"; onEvent(id) membuka layar event itu
+const EVENT_NAME = { momo: 'Momo', anoman: 'Anoman' }
+
 export default function Profile({ onBack, onEvent }) {
   const { profile } = useAuth()
   const [me, setMe] = useState(null)
@@ -36,7 +39,7 @@ export default function Profile({ onBack, onEvent }) {
   }, [])
 
   const shown = preview || me?.banner || 'default'
-  const has = (b) => !b.special || owned.includes(b.id)
+  const has = (b) => !b.event || owned.includes(b.id)
   const picked = BANNERS.find((b) => b.id === shown)
 
   const use = async () => {
@@ -74,7 +77,8 @@ export default function Profile({ onBack, onEvent }) {
   const picker = (kind, list, title) => {
     const id = kind === 'avatar' ? face : frame
     const item = list.find((x) => x.id === id)
-    const unlocked = item && (!item.special || owned.includes(`momo-${kind}`))
+    const isOwned = (x) => !x.event || owned.includes(`${x.event}-${kind}`)
+    const unlocked = item && isOwned(item)
     return (
       <section>
         <h3>{title}</h3>
@@ -82,13 +86,13 @@ export default function Profile({ onBack, onEvent }) {
           {list.map((x) => (
             <button key={x.id} className={x.id === id ? 'on' : ''} onClick={() => setLookPreview({ ...look, [kind]: x.id })}>
               <Avatar avatar={kind === 'avatar' ? x.id : face} border={kind === 'border' ? x.id : frame} size={88} />
-              {x.name}{x.special && !owned.includes(`momo-${kind}`) && ' 🔒'}
+              {x.name}{!isOwned(x) && ' 🔒'}
             </button>
           ))}
         </div>
         {unlocked
           ? <button className="pf-btn" disabled={busy || id === me[kind]} onClick={() => useLook(kind, id)}>{id === me[kind] ? 'Sedang dipakai' : 'Pakai'}</button>
-          : <><p>Item spesial ini hanya bisa didapat dari gacha event Momo.</p><button className="pf-btn" onClick={onEvent}>Ke Gacha Momo</button></>}
+          : <><p>Item spesial ini hanya bisa didapat dari gacha event {EVENT_NAME[item?.event]}.</p><button className="pf-btn" onClick={() => onEvent(item?.event)}>Ke Gacha {EVENT_NAME[item?.event]}</button></>}
       </section>
     )
   }
@@ -160,7 +164,7 @@ export default function Profile({ onBack, onEvent }) {
             </div>
             {me && (has(picked)
               ? <button className="pf-btn" disabled={busy || shown === me.banner} onClick={use}>{shown === me.banner ? 'Sedang dipakai' : 'Pakai banner'}</button>
-              : <><p>Banner spesial ini hanya bisa didapat dari gacha event Momo.</p><button className="pf-btn" onClick={onEvent}>Ke Gacha Momo</button></>)}
+              : <><p>Banner spesial ini hanya bisa didapat dari gacha event {EVENT_NAME[picked?.event]}.</p><button className="pf-btn" onClick={() => onEvent(picked?.event)}>Ke Gacha {EVENT_NAME[picked?.event]}</button></>)}
           </section>
         )}
 
@@ -191,7 +195,12 @@ export default function Profile({ onBack, onEvent }) {
         )}
       </main>
       <aside>
-        {(tab === 'banner' ? shown : me?.banner) === 'momo' ? <img src="/cards/momo-pop.webp" alt="Hoshino Momo" /> : <HoloShowcase />}
+        {(() => {
+          const b = tab === 'banner' ? shown : me?.banner
+          if (b === 'momo') return <img src="/cards/momo-pop.webp" alt="Hoshino Momo" />
+          if (b === 'anoman') return <img className="anoman" src="/cards/anoman-pop.webp" alt="Anoman" />
+          return <HoloShowcase />
+        })()}
       </aside>
     </div>
   )

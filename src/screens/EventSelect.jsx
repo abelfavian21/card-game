@@ -7,7 +7,8 @@ import '../event-select.css'
 const EVENTS = [
   { id: 'momo', title: 'Gacha Momo', tag: 'Legendary rate up', art: 'momo-bg', pop: 'momo-pop', color: '#e61fd0',
     text: 'Buru Hoshino Momo. Peluang 2% tiap tarikan, pasti didapat paling lambat di tarikan ke-40.' },
-  { title: 'Segera hadir', tag: 'Event 2', art: 'astrid', color: '#ff7a1a', text: 'Event berikutnya sedang disiapkan.' },
+  { id: 'anoman', title: 'Gacha Anoman', tag: 'Legenda Nusantara', art: 'anoman', color: '#d92b1f',
+    text: 'Buru Anoman, sang kera putih dari legenda wayang Jawa. Peluang 2% tiap tarikan, pasti didapat paling lambat di tarikan ke-40.' },
   { title: 'Segera hadir', tag: 'Event 3', art: 'dagon', color: '#14b8a6', text: 'Event berikutnya sedang disiapkan.' },
   { title: 'Segera hadir', tag: 'Event 4', art: 'nero', color: '#f5c518', text: 'Event berikutnya sedang disiapkan.' },
   { title: 'Segera hadir', tag: 'Event 5', art: 'owl', color: '#6d4aff', text: 'Event berikutnya sedang disiapkan.' },

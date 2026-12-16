@@ -56,8 +56,9 @@ export const finishRanked = (matchId, result, stake) => supabase.rpc('finish_ran
 export const fetchPercentile = () => supabase.rpc('rank_percentile')
 export const fetchLastRanked = () => supabase.from('ranked_matches').select('delta').not('result', 'is', null).order('created_at', { ascending: false }).limit(1)
 
-export const pullEventMomo = (count) => supabase.rpc('pull_event_momo', { p_count: count })
-export const fetchEventPity = () => supabase.from('event_pity').select('pulls').eq('event_id', 'momo').maybeSingle()
+// id event: 'momo' | 'anoman'. Tiap event punya fungsi SQL sendiri: pull_event_<id>
+export const pullEvent = (id, count) => supabase.rpc(`pull_event_${id}`, { p_count: count })
+export const fetchEventPity = (id) => supabase.from('event_pity').select('pulls').eq('event_id', id).maybeSingle()
 
 export const fetchProfileCard = () => supabase.from('profiles').select('banner, avatar, border, rank_cubes, created_at, fav_cards').single()
 export const fetchBanners = () => supabase.from('user_banners').select('banner_id')

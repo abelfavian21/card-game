@@ -5,7 +5,8 @@ import { RARITY, fetchCatalog } from '../lib/api.js'
 import '../pack.css'
 
 // cards: [{ id, fresh }] hasil gacha (sudah ditentukan server)
-export default function PackOpening({ cards, art = 'momo-bg', onClose }) {
+// art/pop = gambar pack, theme = kelas tema tambahan (mis. 'pk-anoman'), back = lambang punggung kartu
+export default function PackOpening({ cards, art = 'momo-bg', pop = 'momo-pop', theme = '', back = '★', onClose }) {
   const [cut, setCut] = useState(0) // 0..1
   const [stage, setStage] = useState('pack') // pack -> tear -> cards
   const [rarity, setRarity] = useState({})
@@ -38,13 +39,13 @@ export default function PackOpening({ cards, art = 'momo-bg', onClose }) {
   const allOpen = open.size === cards.length
 
   return (
-    <div className="pk" role="dialog" aria-modal="true" aria-label="Buka pack">
+    <div className={`pk ${theme}`} role="dialog" aria-modal="true" aria-label="Buka pack">
       {stage !== 'cards' ? (
         <>
           <div className={`pk-pack ${stage}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
             {['top', 'body'].map((part) => (
               <div key={part} className={`pk-part ${part}`} style={{ '--art': `url(/cards/${art}.jpg)` }}>
-                <img src="/cards/momo-pop.webp" alt="" draggable="false" />
+                <img src={`/cards/${pop}.webp`} alt="" draggable="false" />
                 <b>LEGENDARY</b><span>{cards.length} KARTU</span>
               </div>
             ))}
@@ -62,7 +63,7 @@ export default function PackOpening({ cards, art = 'momo-bg', onClose }) {
                 <button key={i} className={`pk-card ${open.has(i) ? 'open' : ''} ${r || ''}`} style={{ '--c': RARITY[r]?.color || '#fff', '--d': `${i * 0.1}s` }}
                   onClick={() => flip(i)} aria-label={open.has(i) ? byId[id].name : `Balik kartu ${i + 1}`}>
                   <span className="pk-flip">
-                    <span className="pk-back">★</span>
+                    <span className="pk-back">{back}</span>
                     <span className="pk-front"><Card card={{ uid: `pk-${i}`, id, bonus: 0 }} tabIndex={-1} /></span>
                   </span>
                   {open.has(i) && <small>{fresh && <em>BARU </em>}{byId[id].name}</small>}
