@@ -475,3 +475,70 @@ body { overflow-x: hidden; }
 .card.comic .title > span, .card.comic .title > span:last-child { font-size: 15cqw; line-height: 1.2; letter-spacing: -.02em; -webkit-text-fill-color: transparent; background: linear-gradient(#fff 8%, #fff35c 30%, #ffb300 62%, #ff3d00 92%); -webkit-background-clip: text; background-clip: text; text-shadow: none; filter: drop-shadow(1px 0 0 #14062b) drop-shadow(-1px 0 0 #14062b) drop-shadow(0 -1px 0 #14062b) drop-shadow(0 2px 0 #00c8ff) drop-shadow(0 2px 0 #ff2a9d) drop-shadow(0 2px 0 #14062b); }
 .card.comic .title > span:last-child { font-size: 29cqw; }
 .card.comic.bubbled .title { z-index: 9; }
+
+/* ===== ANOMAN (wayang): latar 3D, bingkai aksara Jawa, nama merah-emas ===== */
+.card.wayang { --mx: 0; --my: 0; }
+.card.wayang::before { background: radial-gradient(closest-side, #2a0500 55%, #a3200a 80%, #ffb21fcc 92%, transparent); }
+.card.wayang .wy-art, .card.wayang .wy-pop, .card.wayang .wy-sweep { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; pointer-events: none; }
+.wy-art img, .wy-pop img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 4%; display: block; }
+.wy-art { z-index: 0; }
+.wy-art img { scale: 1.1; translate: calc(var(--mx) * -2cqw) calc(var(--my) * -1.5cqw); filter: brightness(.82) saturate(1.15); animation: wy-bg 6s ease-in-out infinite; }
+.wy-pop { z-index: 2; overflow: visible; }
+.wy-pop img { scale: 1.2; transform-origin: 50% 22%; translate: calc(var(--mx) * 3.4cqw) calc(var(--my) * 2.4cqw); filter: drop-shadow(0 2cqw 2cqw #000a); animation: wy-fg 6s ease-in-out infinite; -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.card.wayang .face { transform: perspective(500px) rotateY(calc(var(--mx) * 7deg)) rotateX(calc(var(--my) * -7deg)); transition: transform .12s; }
+.wy-sweep { z-index: 4; }
+.wy-sweep::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 60%; background: linear-gradient(105deg, transparent 20%, #fff8 50%, #ffd86a66 62%, transparent 85%); transform: translateX(-100%); animation: wy-glint 3.4s ease-in-out infinite; will-change: transform; }
+.wy-frame { position: absolute; z-index: 5; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wy-glyph { font: 700 17px 'Noto Sans Javanese', serif; paint-order: stroke; stroke: #4a0a06; stroke-width: 2.5px; }
+.wy-sparks { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.wy-sparks i { position: absolute; width: var(--s); aspect-ratio: 1; background: #fff6c2; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: wy-twinkle 2.6s ease-in-out infinite; }
+.card.wayang .cost, .card.wayang .power { z-index: 7; }
+.wy-title { position: absolute; z-index: 7; left: -10cqw; right: -10cqw; bottom: -3cqw; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.wy-title b { position: relative; font: 700 25cqw/1.2 'Noto Sans Javanese', serif; white-space: nowrap; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(110deg, transparent 40%, #fff 50%, transparent 60%), linear-gradient(#fffbb0 10%, #ffd21f 36%, #ff4a17 58%, #b30f0a 80%, #ff7a1f); background-size: 300% 100%, 100% 100%; animation: shine 2.2s linear infinite; }
+.wy-title b::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1; -webkit-text-stroke: 2.6cqw #2a0301; text-shadow: 0 0 5cqw #ff5a1f, 0 1.2cqw 0 #200201; background: none; }
+.wy-title small { margin-top: -3cqw; padding: 0 3cqw; font: 400 9.5cqw/1.4 'Yatra One', 'Cinzel', serif; letter-spacing: .4em; text-indent: .4em; text-transform: uppercase; color: #ffe27a; background: linear-gradient(90deg, transparent, #2a0301cc 20%, #2a0301cc 80%, transparent); text-shadow: 0 1px 0 #000, 0 0 6px #ff5a1f; }
+.card.wayang.evolved .art, .card.wayang.evolved .wy-frame { filter: drop-shadow(0 0 8px #ff6a00) drop-shadow(0 0 14px #ffb21f); }
+@keyframes wy-bg { 50% { translate: calc(var(--mx) * -2cqw + 1cqw) calc(var(--my) * -1.5cqw); } }
+@keyframes wy-fg { 50% { translate: calc(var(--mx) * 3.4cqw - 1.4cqw) calc(var(--my) * 2.4cqw - .8cqw); } }
+@keyframes wy-twinkle { 0%, 100% { opacity: 0; scale: .3; } 45% { opacity: 1; scale: 1.1; rotate: 45deg; } 70% { opacity: 0; scale: .5; } }
+
+/* Lingkaran dewa dan awan saat diseret (hanya transform/opacity yang dianimasikan, tiap lapisan di layer GPU sendiri) */
+.ghost .dewa { position: absolute; z-index: -1; left: 50%; top: 46%; width: 330%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; animation: dewa-in .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.dewa svg, .dewa-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dewa-glow { border-radius: 50%; background: radial-gradient(closest-side, #ff5a1f00 70%, #ff7a1f66 88%, #ffb21f99 94%, #0000); }
+.dewa svg { will-change: transform; }
+/* sinar statis, hanya dua lapisan yang berputar */
+.d-text { animation: dread-spin 24s linear infinite; } .d-geo { animation: dread-spin 14s linear infinite reverse; }
+.dewa-text { font: 700 17px 'Noto Sans Javanese', serif; paint-order: stroke; stroke: #3a0a05; stroke-width: 2px; }
+.awan { position: absolute; left: 50%; bottom: -26%; width: 230%; height: 46%; translate: -50% 0; pointer-events: none; }
+.awan.back { z-index: -1; } .awan.front { z-index: 6; bottom: -46%; }
+.cl { position: absolute; width: 54%; height: 100%; will-change: transform; background: radial-gradient(circle at 22% 62%, #fff 0 20%, #0000 21%), radial-gradient(circle at 46% 40%, #fff 0 27%, #0000 28%), radial-gradient(circle at 72% 58%, #fff 0 22%, #0000 23%), radial-gradient(ellipse at 50% 78%, #ffe0a0 0 38%, #0000 39%); opacity: .95; animation: cl-drift 4s ease-in-out infinite alternate; }
+.cl.a { left: 0; animation-duration: 3.6s; } .cl.b { left: 24%; bottom: -10%; opacity: .85; animation-duration: 4.4s; animation-delay: -1s; } .cl.c { right: 0; animation-duration: 5s; animation-delay: -2s; }
+.cl.d { left: 4%; bottom: -8%; width: 46%; animation-duration: 3.2s; } .cl.e { right: 2%; width: 50%; animation-duration: 4.1s; animation-delay: -1.5s; }
+.ghost.anoman { contain: layout style; will-change: left, top; }
+@keyframes dewa-in { from { scale: .3; opacity: 0; } }
+@keyframes cl-drift { from { transform: translate(-8%, 0); } to { transform: translate(8%, -10%); } }
+@media (prefers-reduced-motion: reduce) { .wy-art img, .wy-pop img, .wy-sparks i, .wy-sweep::after, .dewa svg, .cl { animation: none !important; } }
+html[data-gfx="low"] .d-geo, html[data-gfx="low"] .cl.c, html[data-gfx="low"] .cl.e { display: none; }
+
+/* Alengka membara: lokasi jadi merah-emas dengan api */
+.location.alengka { --neon: #ff9a1f; background: linear-gradient(#2a0503, #7a1108 55%, #c4560a); border-color: #ffd54a; animation: alengka-in 1s ease-out, alengka-glow 1.6s ease-in-out 1s infinite; }
+.location.alengka::after { opacity: .5; box-shadow: 0 0 34px 6px #ff7a1f; }
+.location.alengka > .side, .location.alengka > .label { position: relative; z-index: 1; }
+.location.alengka .place { font-family: 'Yatra One', Anton, serif; letter-spacing: .2em; color: #ffe27a; text-shadow: 0 0 6px #ff7a1f, 0 0 16px #ff3d17, 0 2px 0 #5a0b08; animation: alengka-name 1.4s ease-in-out infinite alternate; }
+.alengka-fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.alengka-fx .flame { position: absolute; bottom: -12%; left: var(--x); width: var(--w); height: var(--h); border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%; background: radial-gradient(ellipse at 50% 85%, #fff6b0 0, #ffc21f 28%, #ff4a0f 60%, #0000 74%); mix-blend-mode: screen; filter: blur(3px); transform-origin: 50% 100%; animation: flame var(--t) ease-in-out infinite alternate; }
+.alengka-fx .ember { position: absolute; bottom: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffd86a; box-shadow: 0 0 6px 2px #ff7a1f; animation: ember-up linear infinite; }
+@keyframes flame { from { transform: scale(.85, .75) skewX(-5deg); opacity: .75; } to { transform: scale(1.2, 1.25) skewX(6deg); opacity: 1; } }
+@keyframes ember-up { from { translate: 0 0; opacity: 1; } to { translate: 14px -240px; opacity: 0; } }
+@keyframes alengka-in { 0% { filter: brightness(3) saturate(2); scale: 1.02; } 100% { filter: none; scale: 1; } }
+@keyframes alengka-glow { 50% { box-shadow: 0 0 26px #ff6a00, inset 0 0 40px #ff6a0066; } }
+@keyframes alengka-name { to { scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .location.alengka, .location.alengka .place, .alengka-fx * { animation: none !important; } }
+
+@keyframes wy-glint { 55%, 100% { transform: translateX(420%); } }
+/* Kartu yang sedang diseret: diam di tempat (tanpa goyang parallax dan animasi aksara), efek lain tetap */
+.card.wayang.held .wy-art img, .card.wayang.held .wy-pop img { animation: none; }
+.card.wayang.held .face { transition: none; }
+.wy-run { fill: none; stroke: #fff6c2; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 90 1174; animation: wy-run 3.2s linear infinite; opacity: .9; }
+@keyframes wy-run { to { stroke-dashoffset: -1264; } }

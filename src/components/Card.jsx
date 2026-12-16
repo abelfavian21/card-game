@@ -1,4 +1,5 @@
 import { memo } from 'react'
+import WayangFx from './WayangFx.jsx'
 import { byId } from '../game/cards.js'
 import { powerOf } from '../game/reducer.js'
 
@@ -32,12 +33,22 @@ function GunFx() {
   )
 }
 
+// Kemiringan 3D mengikuti kursor untuk kartu wayang (sosok timbul bergeser lebih jauh dari latar)
+const tilt = (e) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * 2)
+  e.currentTarget.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 2)
+}
+const untilt = (e) => { e.currentTarget.style.setProperty('--mx', 0); e.currentTarget.style.setProperty('--my', 0) }
+
 function Card({ card, selected, locked, lifted, className = '', ...props }) {
   const data = byId[card.id]
+  const wayang = data.fx === 'wayang'
+  const aksara = data.aksara
   return (
-    <button className={`card ${data.fx ? `premium ${data.fx}` : ''} ${card.evolved ? 'evolved' : ''} ${card.wet ? 'wet' : ''} ${card.clone ? 'bubbled' : ''} ${selected ? 'selected' : ''} ${locked ? 'locked' : ''} ${lifted ? 'lifted' : ''} ${className}`} data-uid={card.uid} {...props}>
+    <button className={`card ${data.fx ? `premium ${data.fx}` : ''} ${card.evolved ? 'evolved' : ''} ${card.wet ? 'wet' : ''} ${card.clone ? 'bubbled' : ''} ${selected ? 'selected' : ''} ${locked ? 'locked' : ''} ${lifted ? 'lifted' : ''} ${className}`} data-uid={card.uid} {...(wayang ? { onPointerMove: tilt, onPointerLeave: untilt } : {})} {...props}>
       <span className="face">
-      <span className="art">{data.image && <img src={data.image} alt="" />}</span>
+      {wayang ? <WayangFx image={data.image} popout={data.popout} still={className.includes('held')} /> : <span className="art">{data.image && <img src={data.image} alt="" />}</span>}
       {data.fx === 'slash' && <SlashFx />}
       {data.fx === 'gun' && <GunFx />}
       {data.fx === 'owl' && (
@@ -45,7 +56,7 @@ function Card({ card, selected, locked, lifted, className = '', ...props }) {
           {[8, 24, 43, 61, 77, 90].map((x, i) => <i key={x} style={{ left: `${x}%`, '--t': `${-i * 0.6}s` }} />)}
         </span>
       )}
-      {data.popout && (
+      {data.popout && !wayang && (
         <span className="pop" style={{ '--img': `url(${data.popout})` }}>
           <img src={data.popout} alt="" draggable="false" />
           <i className="holo" />
@@ -60,7 +71,9 @@ function Card({ card, selected, locked, lifted, className = '', ...props }) {
       )}
       <span className="cost"><b>{data.cost}</b></span>
       <span className="power"><b key={powerOf(card)}>{powerOf(card)}</b></span>
-      {data.fx ? (
+      {wayang ? (
+        <span className="wy-title"><b data-text={aksara}>{aksara}</b><small>{data.name}</small></span>
+      ) : data.fx ? (
         <span className="title">
           {data.name.split(' ').map((word) => <span key={word} data-text={word}>{word}</span>)}
         </span>

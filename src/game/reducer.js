@@ -82,15 +82,25 @@ export function play(state, player, uid, loc) {
   return { ...state, players, locations, pending: [...state.pending, { player, loc, uid }] }
 }
 
-export const powerOf = (c) => (byId[c.id].power + c.bonus) * (c.evolved ? 2 : 1)
+export const powerOf = (c) => {
+  const d = byId[c.id]
+  if (c.evolved && d.soloPower) return d.soloPower + c.bonus
+  return (d.power + c.bonus) * (c.evolved ? 2 : 1)
+}
 
 // Tandai kartu yang berevolusi karena sisinya sudah penuh
 const evolve = (state) => ({
   ...state,
   locations: state.locations.map((l) => ({
     ...l,
-    cards: l.cards.map((side) => side.map((c) =>
-      byId[c.id].evolveWhenFull && side.length >= MAX_PER_SIDE && !c.evolved ? { ...c, evolved: true } : c)),
+    cards: l.cards.map((side) => side.map((c) => {
+      // Anoman: aktif hanya kalau dia satu-satunya kartu di sisinya, dan mati lagi kalau ada kartu lain
+      if (byId[c.id].soloPower) {
+        const on = side.length === 1
+        return !!c.evolved === on ? c : { ...c, evolved: on }
+      }
+      return byId[c.id].evolveWhenFull && side.length >= MAX_PER_SIDE && !c.evolved ? { ...c, evolved: true } : c
+    })),
   })),
 })
 export const sidePower = (loc, player) =>

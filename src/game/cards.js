@@ -22,6 +22,8 @@ export const CARDS = [
     text: 'Jika sisimu di lokasi ini penuh (4 kartu), poinnya jadi 2x lipat.' },
   { id: 'nero', name: 'Nero Salvatore', cost: 4, power: 6, image: '/cards/nero.jpg', fx: 'slash',
     text: 'Saat dibuka: +2 untuk dirinya', onReveal: (s, c) => addBonus(s, c, (x) => x.uid === c.uid, 2) },
+  { id: 'anoman', name: 'Anoman', cost: 6, power: 10, image: '/cards/anoman.jpg', popout: '/cards/anoman-pop.webp', fx: 'wayang', aksara: 'ꦲꦤꦺꦴꦩꦤ꧀', soloPower: 40,
+    text: 'Jika Anoman satu-satunya kartumu di lokasi ini, poinnya jadi 40 dan lokasi menjadi Alengka yang membara. Jika ada kartu lain di sisimu, kekuatan ini mati.' },
   { id: 'c1', name: 'Prajurit', cost: 1, power: 2 },
   { id: 'c2', name: 'Pemanah', cost: 1, power: 1, text: 'Saat dibuka: +1 untuk dirinya', 
     onReveal: (s, c) => addBonus(s, c, (x) => x.uid === c.uid, 1) },

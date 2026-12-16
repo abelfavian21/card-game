@@ -2,6 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react'
 import { reducer, newGame, newRankedGame, winner, MAX_TURN } from './game/reducer.js'
 import { byId } from './game/cards.js'
 import Card from './components/Card.jsx'
+import AnomanAura from './components/AnomanAura.jsx'
 import Location from './components/Location.jsx'
 import { neroReveal, swoosh, quake, gunfire, whirlpool, setMuted, isMuted } from './game/sound.js'
 import CrackOverlay from './components/CrackOverlay.jsx'
@@ -34,7 +35,7 @@ export default function Game({ deck, match, onNext, onExit }) {
     if (neros > before.current) neroReveal()
     before.current = neros
   }, [neros])
-  const evolved = state.locations.flatMap((l) => l.cards.flat()).filter((c) => c.evolved).length
+  const evolved = state.locations.flatMap((l) => l.cards.flat()).filter((c) => c.evolved && !byId[c.id].soloPower).length
   const seenEvolved = useRef(0)
   const [cracking, setCracking] = useState(false)
   useEffect(() => {
@@ -192,8 +193,9 @@ export default function Game({ deck, match, onNext, onExit }) {
       ))}
 
       {drag && (
-        <div className={`ghost ${drag.card.id === 'momo' ? 'momo' : ''}`} style={{ left: drag.x, top: drag.y, rotate: `${drag.tilt}deg` }}>
+        <div className={`ghost ${drag.card.id === 'momo' ? 'momo' : ''} ${drag.card.id === 'anoman' ? 'anoman' : ''}`} style={{ left: drag.x, top: drag.y, rotate: `${drag.tilt}deg` }}>
           {drag.card.id === 'supreme' && <SpellCircle />}
+          {drag.card.id === 'anoman' && <AnomanAura />}
           {drag.card.id === 'owl' && <span className="flap"><Wing side="left" /><Wing side="right" /></span>}
           <Card card={drag.card} className="held" />
           {drag.card.id === 'noa' && <ShaderCanvas frag={FLOW} className="flow" speed={flowSpeed} />}

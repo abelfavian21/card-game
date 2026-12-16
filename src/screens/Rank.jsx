@@ -1,8 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 import RankEmblem from '../components/RankEmblem.jsx'
 import { TIERS, rankOf } from '../game/rank.js'
+import '../rank-arcade.css'
 import { explain, fetchLastRanked, fetchPercentile, fetchRank } from '../lib/api.js'
+
+// Hitung naik dari 0 supaya angkanya terasa "masuk"
+function useCount(to, ms = 900) {
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setV(to)
+    let raf
+    const t0 = performance.now()
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / ms)
+      setV(Math.round(to * (1 - (1 - p) ** 3)))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [to, ms])
+  return v
+}
+
+const STARS = Array.from({ length: 14 }, (_, i) => ({ l: (i * 53 + 11) % 96, t: (i * 31 + 7) % 80, s: 14 + ((i * 7) % 22), d: -i * 0.5 }))
 
 // Tampilan saja, dipisah dari pengambilan data
 export function RankStage({ cubes, percentile, delta, onBack, onPlay }) {
@@ -11,62 +32,82 @@ export function RankStage({ cubes, percentile, delta, onBack, onPlay }) {
   const [name, color] = TIERS[view]
   const mine = view === me.index
   const top = me.rank === 100
-  const status = mine ? `Rank ${me.rank}` : view < me.index ? 'Sudah dilewati' : `${view * 70 - cubes} kubus lagi`
+  const shown = useCount(cubes)
+  const swipe = useRef(null)
+  const status = mine ? `RANK ${me.rank}` : view < me.index ? 'SUDAH DILEWATI' : `${view * 70 - cubes} KUBUS LAGI`
+  const go = (d) => setView((v) => Math.max(0, Math.min(TIERS.length - 1, v + d)))
 
-  const side = (i, where) => (i < 0 || i >= TIERS.length ? <span className={`rs-side ${where}`} /> : (
-    <button className={`rs-side ${where}`} style={{ '--tier': TIERS[i][1] }} onClick={() => setView(i)} aria-label={`Lihat tier ${TIERS[i][0]}`}>
-      <span className="rs-hex"><RankEmblem tier={i} size={96} locked={i > me.index} /></span>
+  useEffect(() => {
+    const key = (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1) }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [])
+
+  const side = (i, where) => (i < 0 || i >= TIERS.length ? <span className={`ra-side ${where}`} /> : (
+    <button className={`ra-side ${where}`} style={{ '--tier': TIERS[i][1] }} onClick={() => setView(i)} aria-label={`Lihat tier ${TIERS[i][0]}`}>
+      <RankEmblem tier={i} size={110} locked={i > me.index} />
       <small>{TIERS[i][0]}</small>
     </button>
   ))
 
   return (
-    <div className="rs" style={{ '--tier': color }}>
-      <div className="rs-bg" aria-hidden="true">
-        <i className="rs-light left" /><i className="rs-light right" />
-        <i className="rs-band" />
-        {Array.from({ length: 16 }, (_, i) => <i key={i} className="rs-dust" style={{ left: `${(i * 41 + 7) % 100}%`, top: `${(i * 29 + 12) % 75}%`, '--t': `${-i * 0.6}s` }} />)}
+    <div className="ra" style={{ '--tier': color }}>
+      <div className="ra-bg" aria-hidden="true">
+        <i className="ra-glow" /><i className="ra-hexes" />
+        <i className="ra-beam b1" /><i className="ra-beam b2" /><i className="ra-beam b3" />
+        <span className="ra-mark" key={`m${view}`}>{name}</span>
+        {STARS.map((x, i) => <b key={i} className="ra-spark" style={{ left: `${x.l}%`, bottom: `${x.t}%`, '--z': `${3 + (i % 3)}px`, animationDelay: `${x.d * 2}s`, animationDuration: `${7 + (i % 5)}s` }} />)}
       </div>
 
-      <div className="rs-top">
-        <button className="icon-btn" aria-label="Kembali ke lobby" onClick={onBack}><Icon name="back" /></button>
+      <div className="ra-top">
+        <button onClick={onBack} aria-label="Kembali ke lobby"><Icon name="back" />Kembali</button>
         <h1>Ranked</h1>
       </div>
 
-      <section className="rs-stage">
+      <div className="ra-stage"
+        onPointerDown={(e) => { swipe.current = e.clientX }}
+        onPointerUp={(e) => { if (swipe.current !== null && Math.abs(e.clientX - swipe.current) > 50) go(e.clientX < swipe.current ? 1 : -1); swipe.current = null }}>
         {side(view - 1, 'prev')}
-        <div className="rs-center" key={view}>
-          <span className="rs-triangle up" /><span className="rs-triangle down" />
-          <span className="rs-halo" /><span className="rs-frame" />
-          <RankEmblem tier={view} size={210} locked={view > me.index} />
-          <span className="rs-tag">{view * 70}+ kubus</span>
+        <div className="ra-center" key={view}>
+          <i className="ra-ring" /><i className="ra-ring r2" />
+          <span className="ra-emb"><RankEmblem tier={view} size={300} locked={view > me.index} /></span>
         </div>
         {side(view + 1, 'next')}
-      </section>
+      </div>
 
-      <div className="rs-plate"><h2>{name}</h2></div>
-      <p className="rs-line">
-        {mine && percentile !== null
-          ? <>Kamu lebih baik dari <b>{percentile}%</b> pemain lainnya di mode Ranked.</>
-          : <>Rank {view * 10 + 1}–{view * 10 + 10} · {status}</>}
-      </p>
+      <div className="ra-info" key={`n${view}`}>
+        <p className="ra-sub">{mine ? 'RANK KAMU SAAT INI' : view < me.index ? 'SUDAH DILEWATI' : 'BELUM TERBUKA'}</p>
+        <h2>{name}</h2>
+        <p className="ra-status">{mine ? `RANK ${me.rank}` : view < me.index ? `${view * 70}+ KUBUS` : `${view * 70 - cubes} KUBUS LAGI`}</p>
+        <ol className="ra-pips" aria-label={`Rank dalam tier ${name}`}>
+          {Array.from({ length: 10 }, (_, i) => {
+            const rank = view * 10 + i + 1
+            return <li key={i} title={`Rank ${rank}`} className={rank < me.rank ? 'done' : rank === me.rank ? 'now' : ''} />
+          })}
+        </ol>
+        {mine && percentile !== null && <p className="ra-top-pct">Lebih baik dari <b>{percentile}%</b> pemain Ranked</p>}
+      </div>
 
-      <nav className="rs-dots" aria-label="Semua tier">
+      <nav className="ra-ladder" aria-label="Semua tier">
         {TIERS.map(([n, c], i) => (
-          <button key={n} style={{ '--tier': c }} className={`${i === view ? 'on' : ''} ${i <= me.index ? 'got' : ''}`} aria-label={n} title={n} onClick={() => setView(i)} />
+          <button key={n} style={{ '--tier': c }} className={`${i === view ? 'on' : ''} ${i <= me.index ? 'got' : ''}`} onClick={() => setView(i)} aria-label={n} title={n}>
+            <RankEmblem tier={i} size={44} locked={i > me.index} />
+          </button>
         ))}
       </nav>
 
-      <footer className="rs-bottom">
-        <div className="rs-xp" style={{ '--tier': me.color }}>
-          <div>
-            <b>KUBUS RANKED {delta === null ? '' : delta > 0 ? `+${delta}` : delta}</b>
-            <span><em>{top ? 'MAKS' : 'NAIK RANK'}</em>{cubes}{top ? '' : ` / ${me.rank * 7}`}</span>
+      <div className="ra-bottom">
+        <div className="ra-xp" style={{ '--tier': me.color }}>
+          <div className="ra-xp-top">
+            <span>KUBUS RANKED</span>
+            <strong>{shown}</strong>
+            <small>{top ? 'MAKS' : `/ ${me.rank * 7} UNTUK NAIK`}</small>
+            {delta !== null && delta !== 0 && <em className={delta > 0 ? 'up' : 'down'}>{delta > 0 ? `+${delta}` : delta}</em>}
           </div>
-          <i><i style={{ width: `${(me.progress / 7) * 100}%` }} /></i>
+          <div className="ra-bar"><i style={{ '--w': `${(me.progress / 7) * 100}%` }} /></div>
         </div>
-        <button className="rs-play" onClick={onPlay}>TAP UNTUK BERTARUNG</button>
-      </footer>
+        <button className="ra-play" onClick={onPlay}>BERTARUNG</button>
+      </div>
     </div>
   )
 }
